@@ -3,15 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>水鹏云 · 具身智能 / Agent</title>
-<meta name="description" content="水鹏云的作品集：RAG 检索、具身智能数据、机器人视觉与边缘部署。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0b0d'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%237dd3c0'/%3E%3C/svg%3E">
+<title>水鹏云的作品集 | Embodied AI &amp; Robotics</title>
+<meta name="description" content="长程任务示范拼接、LeRobot 模仿学习、具身智能检索、双臂机器人与 STM32N6 端侧部署。">
+<link rel="canonical" href="https://shuipy0228-arch.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="水鹏云的作品集 | Embodied AI &amp; Robotics">
+<meta property="og:description" content="长程任务示范拼接、LeRobot 模仿学习、具身智能检索、双臂机器人与 STM32N6 端侧部署。">
+<meta property="og:url" content="https://shuipy0228-arch.github.io/portfolio/">
+<meta property="og:image" content="https://shuipy0228-arch.github.io/portfolio/assets/aloha_door_cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+
+
+
 <style>
 :root{
-  --bg:#0a0b0d;
+  --bg:var(--site-dark);
   --bg-elev:#12141a;
   --bg-card:#15181f;
   --line:rgba(255,255,255,.08);
@@ -19,12 +30,12 @@
   --fg:#e8eaed;
   --fg-dim:#9aa0a8;
   --fg-faint:#6b7280;
-  --accent:#7dd3c0;
+  --accent:var(--site-accent);
   --accent-2:#8b9dff;
   --warn:#e8b86d;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --serif:'Noto Serif SC','Source Han Serif SC','Songti SC',SimSun,Georgia,serif;
-  --sans:'Inter',-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+  --sans:var(--site-sans);
   --max:1180px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,7 +60,7 @@ nav{
   background:rgba(10,11,13,.78);border-bottom:1px solid var(--line);
 }
 .nav-in{
-  max-width:var(--max);margin:0 auto;padding:0 32px;height:64px;
+  max-width:var(--max);margin:0 auto;padding:0 32px;min-height:var(--site-nav-height);
   display:flex;align-items:center;justify-content:space-between;
 }
 .nav-brand{display:flex;align-items:center;gap:11px;font-weight:600;letter-spacing:.01em}
@@ -214,7 +225,7 @@ h3.p-title{
 .pmedia-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pmedia-grid.one{grid-template-columns:minmax(0,1fr);max-width:640px}
 .clip{
-  border-radius:11px;overflow:hidden;border:1px solid var(--line);
+  border-radius:var(--site-radius);overflow:hidden;border:1px solid var(--line);
   background:#000;position:relative;aspect-ratio:16/9;min-width:0;
 }
 .clip.vertical{aspect-ratio:9/16;max-height:460px;justify-self:center;width:100%}
@@ -228,25 +239,7 @@ h3.p-title{
   pointer-events:none;
   opacity:1;transition:opacity .3s;
 }
-.clip.playing .clip-cap{opacity:0}
-.clip .play{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  pointer-events:none;transition:opacity .25s;
-}
-.clip .play i{
-  width:48px;height:48px;border-radius:50%;
-  background:rgba(10,11,13,.62);border:1px solid rgba(255,255,255,.5);
-  display:flex;align-items:center;justify-content:center;
-  backdrop-filter:blur(4px);
-}
-.clip .play i::after{
-  content:'';margin-left:3px;
-  border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;
-}
-.clip.playing .play{opacity:0}
-.clip.playing .clip-cap{opacity:0;transition:opacity .3s}
-
-.pmedia-wide{margin-top:14px;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:#000}
+.pmedia-wide{margin-top:14px;border-radius:var(--site-radius);overflow:hidden;border:1px solid var(--line);background:#000}
 .pmedia-wide img{width:100%;display:block}
 .pmedia-wide-cap{
   padding:9px 14px;font-size:11px;color:var(--fg-faint);font-family:var(--mono);
@@ -314,9 +307,20 @@ footer a:hover{color:var(--accent)}
   .js .reveal{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
 }
+.clip:has(video) { aspect-ratio: auto; max-height: none; }
+.clip video { height: auto; aspect-ratio: var(--media-ratio, 16 / 9); object-fit: contain; }
+.clip.vertical video { max-height: 460px; }
+.clip:has(video) .clip-cap { position: static; padding: 7px 12px; background: var(--bg-card); }
+.project { scroll-margin-top: var(--site-nav-height); }
+:root { --fg-faint: #a4afbc; }
+@media (max-width: 420px) {
+  .nav-in { gap: 8px; padding-inline: 14px; }
+  .nav-links { gap: 10px; }
+}
 </style>
 </head>
 <body>
+<a class="site-skip" href="#main">跳到正文</a>
 
 <nav>
   <div class="nav-in">
@@ -331,35 +335,22 @@ footer a:hover{color:var(--accent)}
   </div>
 </nav>
 
+<main id="main">
 <header id="about">
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-main">
-        <div class="kicker">具身智能 · 机器人学习 · 计算机视觉</div>
+        <div class="kicker" lang="en">Embodied AI · Robot Learning · VLA</div>
         <h1>作品集</h1>
-        <p class="hero-sub">
-          我叫<strong>水鹏云</strong>，在电子科技大学学习信息工程，研究方向是具身智能与计算机视觉。
-        </p>
-        <p class="hero-sub hero-sub-2">
-          作品集主要涉及 AI、具身智能、RAG 与嵌入式方向，关注项目完整性：
-          从数据与算法到评测、真机部署，能否打通全流程闭环，并以实测结果验证。
-        </p>
-        <div class="hero-meta">
-          <span class="chip hi">中国高校智能机器人创意大赛 · 全国一等奖</span>
-          <span class="chip">CET-6</span>
-          <span class="chip">成都</span>
-          <span class="chip">shuipy_uestc@163.com</span>
-        </div>
+        <p class="hero-sub">水鹏云的机器人学习、具身智能检索和端侧部署项目。</p>
       </div>
-      <aside class="hero-facts">
-        <div class="hero-facts-title">About me</div>
-        <div class="fact"><dt>学校</dt><dd>电子科技大学</dd></div>
-        <div class="fact"><dt>专业</dt><dd>信息工程 · 2027 届</dd></div>
-        <div class="fact"><dt>GPA</dt><dd>3.94 / 4.0</dd></div>
-        <div class="fact"><dt>专业排名</dt><dd>4 / 109</dd></div>
-        <div class="fact"><dt>去向</dt><dd>已保研本校</dd></div>
-        <div class="fact"><dt>研究方向</dt><dd>具身智能 · 计算机视觉</dd></div>
-        <div class="fact"><dt>邮箱</dt><dd>shuipy_uestc@163.com</dd></div>
+      <aside class="hero-facts" aria-label="研究与项目方向">
+        <div class="hero-facts-title">研究与项目方向</div>
+        <dl>
+          <div class="fact"><dt>机器人学习</dt><dd>示范数据拼接 · DP / DP3</dd></div>
+          <div class="fact"><dt>VLA</dt><dd>π0.5 微调</dd></div>
+          <div class="fact"><dt>部署</dt><dd>ALOHA 实机 · STM32N6</dd></div>
+        </dl>
       </aside>
     </div>
   </div>
@@ -379,7 +370,7 @@ footer a:hover{color:var(--accent)}
         <div class="p-main">
           <div class="p-index"><span>PROJECT 01</span><span class="badge">具身智能</span><span class="badge mute">科研项目</span></div>
           <h3 class="p-title">长程任务示范数据拼接</h3>
-          <p class="p-sub">语义锚点双侧裁剪 + 段内遮中过渡生成 + 五级观测门控 + π0.5 多卡 LoRA 微调</p>
+          <p class="p-sub">语义锚点双侧裁剪 + 段内遮中过渡生成 + 动作验收与观测补齐 + π0.5 多卡 LoRA 微调</p>
           <p class="p-desc">
             长程操作任务的完整人工示范采集成本高，本项目用两条短程技能示范自动拼出可用的长程训练数据。
             难点不在「接起来」，而在接缝处的动作连续性与观测缺口。
@@ -402,19 +393,19 @@ footer a:hover{color:var(--accent)}
       <div class="p-foot">
         <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">OpenPI / JAX</span>
         <span class="tag">π0.5 LoRA</span><span class="tag">ALOHA</span><span class="tag">RoboTwin</span>
-        <a class="p-link" href="p2-stitch.html">查看详情 →</a>
+        <a class="p-link site-button" href="p2-stitch.html">查看详情 →</a>
       </div>
       <div class="pmedia">
         <div class="pmedia-label">DEMO · ALOHA 开合门单次行程</div>
         <div class="pmedia-grid two">
           <div class="clip">
-            <video src="assets/aloha_door_once.mp4" muted playsinline preload="metadata" loop></video>
-            <div class="play"><i></i></div>
+            <video src="assets/aloha_door_once.mp4" controls muted playsinline preload="none" poster="assets/web/aloha_door_once-poster.webp" width="640" height="360" style="--media-ratio:640 / 360" aria-label="ALOHA 实机开门到关门"><a href="assets/aloha_door_once.mp4">打开视频：ALOHA 实机开门到关门</a></video>
+
             <div class="clip-cap">开门 → 关门 · 完整一次</div>
           </div>
           <div class="clip">
-            <video src="assets/aloha_stitch_once.mp4" muted playsinline preload="metadata" loop></video>
-            <div class="play"><i></i></div>
+            <video src="assets/aloha_stitch_once.mp4" controls muted playsinline preload="none" poster="assets/web/aloha_stitch_once-poster.webp" width="640" height="360" style="--media-ratio:640 / 360" aria-label="ALOHA 开合门拼接序列"><a href="assets/aloha_stitch_once.mp4">打开视频：ALOHA 开合门拼接序列</a></video>
+
             <div class="clip-cap">拼接序列 · 完整一次</div>
           </div>
         </div>
@@ -425,10 +416,10 @@ footer a:hover{color:var(--accent)}
         <div class="p-main">
           <div class="p-index"><span>PROJECT 02</span><span class="badge">模仿学习</span><span class="badge mute">个人项目</span></div>
           <h3 class="p-title">基于 LeRobot 的模仿学习策略：DP 与 DP3</h3>
-          <p class="p-sub">视觉策略与点云策略两条路线，共用同一份数据与评测协议</p>
+          <p class="p-sub">同一批示范上的图像策略和点云策略</p>
           <p class="p-desc">
             在 SO-101 机械臂上实践两条模仿学习路线：DP（视觉-only）与 DP3（点云）。
-            两者观测步数、动作视界、执行步数与扩散步数完全对齐，差异只在输入模态，便于直接对照。
+            两条路线对齐观测与动作时域设置，分别记录开环误差和训练损失。
             从运动学建模到手眼标定、数据采集、训练部署，整条链路自行实现。
           </p>
           <ul class="p-hl">
@@ -440,8 +431,8 @@ footer a:hover{color:var(--accent)}
           </ul>
         </div>
         <aside class="p-side">
-          <div class="metric"><div class="m-label">DP 开环平均误差</div><div class="m-value">0.0252</div><div class="m-note">10 条轨迹 / 250 帧</div></div>
-          <div class="metric"><div class="m-label">DP3 最佳 loss</div><div class="m-value">0.002695</div><div class="m-note">20,000 步</div></div>
+          <div class="metric"><div class="m-label">DP 开环平均归一化误差</div><div class="m-value">0.0252</div><div class="m-note">10 条轨迹 / 250 帧</div></div>
+          <div class="metric"><div class="m-label">DP3 最低训练损失</div><div class="m-value">0.002695</div><div class="m-note">20,000 步</div></div>
           <div class="metric"><div class="m-label">数据规模</div><div class="m-value">16,977</div><div class="m-note">帧 / 53 episodes</div></div>
           <div class="metric"><div class="m-label">点云帧数</div><div class="m-value">16,977</div><div class="m-note">与视频帧一一对应</div></div>
         </aside>
@@ -449,24 +440,24 @@ footer a:hover{color:var(--accent)}
       <div class="p-foot">
         <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">LeRobot</span>
         <span class="tag">PointNet</span><span class="tag">DDPM</span><span class="tag">Open3D</span>
-        <a class="p-link" href="p5-lerobot.html">查看详情 →</a>
+        <a class="p-link site-button" href="p5-lerobot.html">查看详情 →</a>
       </div>
       <div class="pmedia">
         <div class="pmedia-label">DEMO · 策略运行与点云</div>
         <div class="pmedia-grid two">
           <div class="clip">
-            <video src="assets/real_so101_small.mp4" muted playsinline preload="metadata" loop></video>
-            <div class="play"><i></i></div>
+            <video src="assets/real_so101_small.mp4" controls muted playsinline preload="none" poster="assets/web/real_so101_small-poster.webp" width="640" height="480" style="--media-ratio:640 / 480" aria-label="SO-101 真机执行抓取"><a href="assets/real_so101_small.mp4">打开视频：SO-101 真机执行抓取</a></video>
+
             <div class="clip-cap">SO-101 真机 · 策略执行</div>
           </div>
           <div class="clip">
-            <video src="assets/robotwin_dual.mp4" muted playsinline preload="metadata" loop></video>
-            <div class="play"><i></i></div>
+            <video src="assets/robotwin_dual.mp4" controls muted playsinline preload="none" poster="assets/web/robotwin_dual-poster.webp" width="512" height="208" style="--media-ratio:512 / 208" aria-label="RoboTwin 双臂任务仿真"><a href="assets/robotwin_dual.mp4">打开视频：RoboTwin 双臂任务仿真</a></video>
+
             <div class="clip-cap">RoboTwin 仿真 · 双臂任务</div>
           </div>
         </div>
         <div class="pmedia-wide">
-          <img src="assets/pointcloud_hero.jpg" alt="相机视角与点云重建对照">
+          <img src="assets/web/pointcloud_hero.webp" alt="相机视角与点云重建对照" width="1600" height="642" loading="lazy" decoding="async">
           <div class="pmedia-wide-cap">从单目画面反投影出的彩色点云 · 已变换到机器人基座坐标系</div>
         </div>
       </div>
@@ -491,19 +482,19 @@ footer a:hover{color:var(--accent)}
         <aside class="p-side">
           <div class="metric"><div class="m-label">Recall@5（微调后）</div><div class="m-value">0.668</div><div class="m-note">基线 0.206</div></div>
           <div class="metric"><div class="m-label">nDCG@10</div><div class="m-value">0.563</div><div class="m-note">基线 0.184</div></div>
-          <div class="metric"><div class="m-label">检索 P95 延迟</div><div class="m-value">19 ms</div><div class="m-note">微调前 876 ms</div></div>
+          <div class="metric"><div class="m-label">检索 P95 延迟</div><div class="m-value">19 ms</div><div class="m-note">向量微调后；v0 为 876 ms</div></div>
           <div class="metric"><div class="m-label">无答案题拒答率</div><div class="m-value">87.5%</div><div class="m-note">门控前 0%</div></div>
         </aside>
       </div>
       <div class="p-foot">
         <span class="tag">Python</span><span class="tag">BM25</span><span class="tag">bge-m3</span>
         <span class="tag">FAISS</span><span class="tag">RRF</span><span class="tag">Qwen2.5 LoRA</span><span class="tag">FastAPI</span>
-        <a class="p-link" href="p1-rag.html">查看详情 →</a>
+        <a class="p-link site-button" href="p1-rag.html">查看详情 →</a>
       </div>
       <div class="pmedia">
         <div class="pmedia-label">RESULT · 六套方案对比</div>
         <div class="pmedia-wide">
-          <img src="assets/rag/systems.png" alt="六套检索方案指标对比">
+          <img src="assets/web/rag-systems.webp" alt="六套检索方案指标对比" width="1870" height="918" loading="lazy" decoding="async">
           <div class="pmedia-wide-cap">1117 题核验集：两路 RRF 相比 v0 把 Recall@5 从 0.206 提到 0.502</div>
         </div>
       </div>
@@ -513,40 +504,36 @@ footer a:hover{color:var(--accent)}
         <div class="p-main">
           <div class="p-index"><span>PROJECT 04</span><span class="badge gold">全国一等奖</span><span class="badge mute">源码不公开</span></div>
           <h3 class="p-title">双臂二指解魔方机器人</h3>
-          <p class="p-sub">四摄像头六面识别 + 透视校正 + Kociemba 求解 + 时间最优双臂动作寻优</p>
+          <p class="p-sub">四路相机识别六面，Kociemba 求解与双臂执行</p>
           <p class="p-desc">
             面向魔方自动复原，需要同时解决「六面视觉感知」与「双臂机械动作解算」的协同。
             负责上位机全链路：视觉识别、求解调度、机械动作寻优、串口通信与整机联调。
           </p>
           <ul class="p-hl">
-            <li><b>视觉</b>：DirectShow 四路采集，LAB 空间 Canny + 轮廓矩质心 + K-Means(K=6) 颜色聚类</li>
-            <li><b>求解</b>：Kociemba 两阶段给出 8 组解，再按同轴组合展开为可执行的机械步骤</li>
-            <li><b>寻优</b>：按实测单步耗时累加，在 8 组解 × 2 步 / 2.5 步两套搜索中取总时间最小</li>
-            <li><b>执行</b>：自定义串口协议下发，速度曲线预存 Flash，双臂一手持一手拧</li>
+            <li><b>视觉</b>：四路相机采集和颜色识别</li>
+            <li><b>求解与执行</b>：根据实测动作耗时选择执行序列，完成整机联调</li>
           </ul>
         </div>
         <aside class="p-side">
           <div class="metric"><div class="m-label">竞赛成绩</div><div class="m-value">全国一等奖</div><div class="m-note">中国高校智能机器人创意大赛</div></div>
-          <div class="metric"><div class="m-label">上位机代码</div><div class="m-value">21.4k 行</div><div class="m-note">14 个 C# 源文件</div></div>
-          <div class="metric"><div class="m-label">机械寻优</div><div class="m-value">2 / 2.5 步</div><div class="m-note">两套搜索并行比较</div></div>
           <div class="metric"><div class="m-label">闭环</div><div class="m-value">可连续复原</div><div class="m-note">采集→识别→求解→执行</div></div>
         </aside>
       </div>
       <div class="p-foot">
         <span class="tag">C#</span><span class="tag">WinForms</span><span class="tag">OpenCvSharp</span>
         <span class="tag">DirectShow</span><span class="tag">Kociemba</span>
-        <a class="p-link" href="p3-cube.html">查看详情 →</a>
+        <a class="p-link site-button" href="p3-cube.html">查看详情 →</a>
       </div>
       <div class="pmedia">
         <div class="pmedia-label">DEMO · 真机复原</div>
         <div class="pmedia-grid two">
           <div class="clip vertical">
-            <video src="assets/cube_demo.mp4" muted playsinline preload="metadata" loop></video>
-            <div class="play"><i></i></div>
+            <video src="assets/cube_demo.mp4" controls muted playsinline preload="none" poster="assets/web/cube_demo-poster.webp" width="540" height="960" style="--media-ratio:540 / 960" aria-label="双臂魔方机器人实机复原"><a href="assets/cube_demo.mp4">打开视频：双臂魔方机器人实机复原</a></video>
+
             <div class="clip-cap">双臂夹持 · 逐层转动复原</div>
           </div>
           <div class="clip vertical">
-            <img src="assets/cube_frame_060.jpg" alt="双臂二指夹持机构与魔方">
+            <img src="assets/web/cube_frame_060.webp" alt="双臂二指夹持机构与魔方" width="720" height="1280" loading="lazy" decoding="async">
             <div class="clip-cap">双臂二指夹持机构 · 魔方就位</div>
           </div>
         </div>
@@ -570,7 +557,7 @@ footer a:hover{color:var(--accent)}
           </ul>
         </div>
         <aside class="p-side">
-          <div class="metric"><div class="m-label">板端识别准确率</div><div class="m-value">90.4%</div><div class="m-note">论文报告</div></div>
+          <div class="metric"><div class="m-label">板端识别准确率</div><div class="m-value">90.4%</div><div class="m-note">板端报告值；样本口径未披露</div></div>
           <div class="metric"><div class="m-label">推理时间 / 帧率</div><div class="m-value">36 ms</div><div class="m-note">16 FPS</div></div>
           <div class="metric"><div class="m-label">部署模型</div><div class="m-value">1×11×34</div><div class="m-note">int8 → 6 类</div></div>
           <div class="metric"><div class="m-label">MACC / 权重</div><div class="m-value">69.7k</div><div class="m-note">12,184 B</div></div>
@@ -579,19 +566,19 @@ footer a:hover{color:var(--accent)}
       <div class="p-foot">
         <span class="tag">Python</span><span class="tag">YOLO11n-Pose</span><span class="tag">1D-CNN</span>
         <span class="tag">TFLite</span><span class="tag">STM32N6</span><span class="tag">STEdge AI</span>
-        <a class="p-link" href="p4-edge.html">查看详情 →</a>
+        <a class="p-link site-button" href="p4-edge.html">查看详情 →</a>
       </div>
       <div class="pmedia">
         <div class="pmedia-label">DEMO · 板端实机运行</div>
         <div class="pmedia-grid two">
           <div class="clip vertical">
-            <video src="assets/stm32_demo.mp4" muted playsinline preload="metadata" loop></video>
-            <div class="play"><i></i></div>
+            <video src="assets/stm32_demo.mp4" controls muted playsinline preload="none" poster="assets/web/stm32_demo-poster.webp" width="540" height="960" style="--media-ratio:540 / 960" aria-label="STM32N6 板端动作识别演示"><a href="assets/stm32_demo.mp4">打开视频：STM32N6 板端动作识别演示</a></video>
+
             <div class="clip-cap">STM32N6570-DK · 实时骨骼与分类</div>
           </div>
           <div class="clip vertical">
-            <img src="assets/stm32_5actions.jpg" alt="五类动作板端识别结果" style="object-fit:contain;background:#0b0c0e;padding:6px">
-            <div class="clip-cap">五类动作 · 板端识别结果</div>
+            <img src="assets/web/stm32_5actions.webp" alt="六类动作模型的五类板端识别示例" style="object-fit:contain;background:#0b0c0e;padding:6px" width="1000" height="1034" loading="lazy" decoding="async">
+            <div class="clip-cap">六类模型 · 图示其中五类</div>
           </div>
         </div>
       </div>
@@ -616,9 +603,9 @@ footer a:hover{color:var(--accent)}
         </div>
       </div>
       <div class="skill-card reveal">
-        <h4>具身智能与 VLA</h4>
+        <h4>仿真、机器人与策略</h4>
         <div class="skill-list">
-          <span>ALOHA</span><span>RoboTwin</span><span>LeRobot</span>
+          <span>仿真 · RoboTwin</span><span>硬件 · ALOHA / SO-101</span><span>VLA · π0.5</span><span>LeRobot</span>
           <span>14D 动作空间</span><span>过渡生成</span><span>观测补齐</span>
           <span>Diffusion Policy</span><span>DP3</span>
         </div>
@@ -644,43 +631,39 @@ footer a:hover{color:var(--accent)}
 
 
 
+</main>
+
 <div class="wrap">
   <footer>
     <span>© 2026 水鹏云 · 作品集</span>
-    <span><a href="mailto:shuipy_uestc@163.com">shuipy_uestc@163.com</a></span>
+    <div class="site-footer-links"><a href="home/">个人主页</a><a href="./">作品集</a><a href="https://github.com/shuipy0228-arch">GitHub</a></div>
   </footer>
 </div>
 
 <script>
-document.querySelectorAll('.clip').forEach(clip => {
-  const v = clip.querySelector('video');
-  if (!v) return;
-  clip.addEventListener('click', () => {
-    if (v.paused) {
-      // 同一时间只播一个
-      document.querySelectorAll('.clip video').forEach(o => { if (o !== v) { o.pause(); o.closest('.clip').classList.remove('playing'); } });
-      v.play();
-      clip.classList.add('playing');
-    } else {
-      v.pause();
-      clip.classList.remove('playing');
+const demoVideos = [...document.querySelectorAll('video')];
+for (const video of demoVideos) {
+  video.addEventListener('play', () => {
+    for (const other of demoVideos) {
+      if (other !== video) other.pause();
     }
   });
-  v.addEventListener('ended', () => clip.classList.remove('playing'));
-});
+}
 
 document.documentElement.classList.remove('no-js');
 document.documentElement.classList.add('js');
-const obs = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); }
-  });
-}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-document.querySelectorAll('.reveal').forEach((el, i) => {
-  el.style.transitionDelay = (i % 3) * 70 + 'ms';
-  obs.observe(el);
-});
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('on');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+} else {
+  document.querySelectorAll('.reveal').forEach((element) => element.classList.add('on'));
+}
 </script>
 </body>
 </html>

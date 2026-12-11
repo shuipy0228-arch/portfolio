@@ -3,13 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="水鹏云的个人主页，记录机器人学习、计算机视觉和离线检索项目。">
+
   <meta name="theme-color" content="#f9fafc">
-  <title>水鹏云</title>
+  <title>Shu Pengyun | Embodied AI &amp; Robotics</title>
+<meta name="description" content="具身智能、机器人学习与视觉语言动作模型（VLA）。长程示范拼接、模仿学习及机器人项目。">
+<link rel="canonical" href="https://shuipy0228-arch.github.io/portfolio/home/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shu Pengyun | Embodied AI &amp; Robotics">
+<meta property="og:description" content="具身智能、机器人学习与视觉语言动作模型（VLA）。长程示范拼接、模仿学习及机器人项目。">
+<meta property="og:url" content="https://shuipy0228-arch.github.io/portfolio/home/">
+<meta property="og:image" content="https://shuipy0228-arch.github.io/portfolio/assets/aloha_door_cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">跳到正文</a>
+  <a class="site-skip" href="#main">跳到正文</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="site-name" href="#top">水鹏云</a>
@@ -28,10 +41,16 @@
       <div class="shell hero-grid">
         <div class="hero-text">
           <h1 id="name">水鹏云</h1>
-          <p class="interests">机器人学习 · 计算机视觉</p>
+          <p class="hero-name" lang="en">Shu Pengyun</p>
+          <p class="interests" lang="en">Embodied AI · Robot Learning · VLA</p>
+          <div class="hero-links">
+            <a class="site-button" href="#research">研究</a>
+            <a class="site-button" href="#projects">项目</a>
+            <a class="site-button" href="https://github.com/shuipy0228-arch">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <figure class="hero-figure">
-          <img src="assets/aloha-cover.jpg" width="640" height="360" alt="ALOHA 的两只机械臂在实验台上打开柜门" fetchpriority="high">
+          <img src="../assets/web/aloha_door_cover.webp" alt="ALOHA 的两只机械臂在实验台上打开柜门" fetchpriority="high" width="640" height="360">
           <figcaption>ALOHA 双臂实机 · 开合门实验</figcaption>
         </figure>
       </div>
@@ -41,6 +60,8 @@
       <h2 id="about-title">简介</h2>
       <div class="about-copy">
         <p>做过长程示范拼接、离线检索和端侧动作识别。</p>
+        <h3 class="interest-heading">研究兴趣</h3>
+        <ul class="interest-list"><li>视觉语言动作模型</li><li>机器人操作</li><li>模仿学习</li></ul>
         <div class="about-links">
           <a href="mailto:shuipy_uestc@163.com">shuipy_uestc@163.com</a>
           <a href="https://shuipy0228-arch.github.io/portfolio/">完整作品集 <span aria-hidden="true">↗</span></a>
@@ -50,34 +71,33 @@
 
     <section class="research-band" id="research" aria-labelledby="research-title">
       <div class="shell section-layout research">
-        <h2 id="research-title">研究</h2>
+        <h2 id="research-title">研究项目</h2>
         <div class="research-list">
           <article class="research-item">
             <figure class="research-media">
-              <video controls playsinline preload="metadata" poster="assets/aloha-demo.png" aria-label="ALOHA 双臂机器人开门到关门的一次完整行程" aria-describedby="aloha-caption">
-                <source src="assets/aloha-door.mp4" type="video/mp4">
-                <a href="assets/aloha-door.mp4">打开 ALOHA 演示视频</a>
-              </video>
+              <video src="assets/aloha-door.mp4" controls muted playsinline preload="none" poster="../assets/web/aloha_door_once-poster.webp" width="640" height="360" style="--media-ratio:640 / 360" aria-label="ALOHA 实机开门到关门"><a href="assets/aloha-door.mp4">打开视频：ALOHA 实机开门到关门</a></video>
               <figcaption id="aloha-caption">ALOHA 实机，从开门到关门的一次完整行程</figcaption>
             </figure>
             <div class="research-copy">
               <h3>长程任务示范数据拼接</h3>
               <p>用释放和抓取事件确定两段示范的裁剪边界，再补出接缝处的关节动作与相机观测。我用 RoboTwin 的数据构建了拼接组和完整示范组，用同一套 OpenPI 配置微调 π0.5。</p>
+              <p class="tech-line">ALOHA · RoboTwin · OpenPI · π0.5</p>
               <p class="research-note"><strong>244</strong> 条两段式样本，<strong>49</strong> 项数据构建测试通过。</p>
-              <a class="detail-link" href="https://shuipy0228-arch.github.io/portfolio/p2-stitch.html#aloha-demo">看拼接序列 <span aria-hidden="true">↗</span></a>
+              <a class="detail-link" href="../p2-stitch.html">项目详情 <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
           <article class="research-item">
             <figure class="research-media pointcloud">
-              <img src="assets/pointcloud.jpg" width="1600" height="642" alt="左侧为实验台相机画面，右侧为机器人基座坐标系下的点云" loading="lazy">
+              <img src="../assets/web/pointcloud_hero.webp" alt="左侧为实验台相机画面，右侧为机器人基座坐标系下的点云" width="1600" height="642" loading="lazy" decoding="async">
               <figcaption>相机图像与基座坐标系下的点云</figcaption>
             </figure>
             <div class="research-copy">
               <h3>模仿学习中的图像与点云</h3>
               <p>在同一批 53 条示范上训练 Diffusion Policy 和 DP3。点云从深度图反投影得到，经 AprilTag 手眼标定变换到机器人基座坐标系，再和动作逐帧对齐。</p>
+              <p class="tech-line">LeRobot · SO-101 · AprilTag · PyTorch</p>
               <p class="research-note">图像版 DP 在 10 条轨迹上的开环平均归一化误差为 <strong>0.0252</strong>。</p>
-              <a class="detail-link" href="https://shuipy0228-arch.github.io/portfolio/p5-lerobot.html">看抓取演示 <span aria-hidden="true">↗</span></a>
+              <a class="detail-link" href="../p5-lerobot.html">项目详情 <span aria-hidden="true">↗</span></a>
             </div>
           </article>
         </div>
@@ -85,24 +105,27 @@
     </section>
 
     <section class="shell section-layout projects" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">项目</h2>
+      <h2 id="projects-title">其他项目</h2>
       <div class="project-grid">
         <article class="project">
-          <img src="assets/retrieval.jpg" width="1400" height="942" alt="离线问答界面中的原文引用和证据卡片" loading="lazy">
+          <img src="../assets/web/rag-rag_ui_answer.webp" alt="离线问答界面中的原文引用和证据卡片" width="1400" height="942" loading="lazy" decoding="async">
           <h3><a href="https://shuipy0228-arch.github.io/portfolio/p1-rag.html">具身智能离线检索 <span aria-hidden="true">↗</span></a></h3>
           <p>本地检索论文、手册和实验记录，回答附原文引用。1,117 题核验集上，Recall@5 从 0.206 提升到 0.668。</p>
+          <p class="tech-line">BM25 · bge-m3 · FAISS</p>
         </article>
 
         <article class="project">
-          <img class="cube-image" src="assets/cube.jpg" width="720" height="1280" alt="双臂解魔方机器人夹持魔方的实物画面" loading="lazy">
+          <img class="cube-image" src="../assets/web/cube-step3.webp" alt="双臂解魔方机器人夹持魔方的实物画面" width="720" height="1280" loading="lazy" decoding="async">
           <h3><a href="https://shuipy0228-arch.github.io/portfolio/p3-cube.html">双臂二指解魔方机器人 <span aria-hidden="true">↗</span></a></h3>
           <p>我负责上位机。从四路摄像头识别六面，再按实测耗时给两只机械臂选出执行序列。</p>
+          <p class="tech-line">C# · OpenCvSharp · Kociemba</p>
         </article>
 
         <article class="project">
-          <img class="edge-image" src="assets/edge.jpg" width="1000" height="1034" alt="STM32N6 开发板上显示的骨骼关键点和动作识别结果" loading="lazy">
+          <img class="edge-image" src="../assets/web/stm32_5actions.webp" alt="STM32N6 开发板上显示的骨骼关键点和动作识别结果" width="1000" height="1034" loading="lazy" decoding="async">
           <h3><a href="https://shuipy0228-arch.github.io/portfolio/p4-edge.html">STM32N6 端侧动作识别 <span aria-hidden="true">↗</span></a></h3>
-          <p>用 NPU 提取人体关键点，用 CPU 做时序分类。板端实测识别准确率为 90.4%。</p>
+          <p>在 STM32N6 上部署六类动作识别，NPU 提取人体关键点，CPU 做时序分类。</p>
+          <p class="tech-line">STM32N6 · YOLO11n-Pose · 1D-CNN</p>
         </article>
       </div>
     </section>
@@ -119,7 +142,7 @@
   <footer class="site-footer">
     <div class="shell footer-inner">
       <span>水鹏云</span>
-      <a href="#top">回到顶部 ↑</a>
+      <div class="site-footer-links"><a href="../">作品集</a><a href="https://github.com/shuipy0228-arch">GitHub</a><a href="#top">回到顶部 ↑</a></div>
     </div>
   </footer>
 </body>

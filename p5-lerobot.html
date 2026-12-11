@@ -3,21 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LeRobot 模仿学习：DP 与 DP3 · 水鹏云</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0b0d'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%237dd3c0'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<title>LeRobot 模仿学习：DP 与 DP3 | 水鹏云</title>
+<meta name="description" content="基于 SO-101 的图像与点云模仿学习项目，包含手眼标定、策略训练与真机演示。">
+<link rel="canonical" href="https://shuipy0228-arch.github.io/portfolio/p5-lerobot.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LeRobot 模仿学习：DP 与 DP3 | 水鹏云">
+<meta property="og:description" content="基于 SO-101 的图像与点云模仿学习项目，包含手眼标定、策略训练与真机演示。">
+<meta property="og:url" content="https://shuipy0228-arch.github.io/portfolio/p5-lerobot.html">
+<meta property="og:image" content="https://shuipy0228-arch.github.io/portfolio/assets/pointcloud_hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+
 <link rel="stylesheet" href="detail.css">
 </head>
 <body>
+<a class="site-skip" href="#main">跳到正文</a>
 
 <div class="topbar">
   <div class="topbar-in">
     <a class="back" href="index.html">← 作品集</a>
+    <a class="top-home" href="home/">个人主页</a>
     <span class="crumb">PROJECT 02 / LEROBOT IMITATION</span>
   </div>
 </div>
 
-<header class="hero">
+<main id="main">
+<header class="hero" id="overview">
   <div class="wrap">
     <div class="eyebrow"><span class="dot"></span>2026.03 — 2026.04 · 个人项目</div>
     <h1>基于 LeRobot 的<br>模仿学习策略：DP 与 DP3</h1>
@@ -26,26 +41,37 @@
       从 URDF 正运动学、AprilTag 手眼标定、深度点云采集，到策略训练与部署评测，整条链路自行实现。
     </p>
     <div class="hero-meta">
-      <span class="pill hi">DP 开环误差 0.0252</span>
-      <span class="pill">DP3 loss 0.002695</span>
+      <span class="pill hi">DP 开环归一化误差 0.0252</span>
+      <span class="pill">DP3 训练损失 0.002695</span>
       <span class="pill">16,977 帧</span>
       <span class="pill">SO-101 + RealSense</span>
     </div>
     <div class="metrics">
-      <div class="metric"><div class="k">DP 开环误差</div><div class="v">0.0252</div><div class="n">10 条 / 250 帧</div></div>
-      <div class="metric"><div class="k">DP3 最佳 loss</div><div class="v">0.002695</div><div class="n">20,000 步</div></div>
+      <div class="metric"><div class="k">DP 开环归一化误差</div><div class="v">0.0252</div><div class="n">10 条 / 250 帧</div></div>
+      <div class="metric"><div class="k">DP3 最低训练损失</div><div class="v">0.002695</div><div class="n">20,000 步</div></div>
       <div class="metric"><div class="k">数据规模</div><div class="v">16,977</div><div class="n">帧 / 53 episodes</div></div>
       <div class="metric"><div class="k">点云帧数</div><div class="v">16,977</div><div class="n">与视频帧一一对应</div></div>
     </div>
   </div>
 </header>
 
-<section>
+<nav class="project-nav wrap" aria-label="项目章节">
+  <a href="#overview">概述</a><a href="#motivation">项目动机</a><a href="#approach">技术路线</a><a href="#implementation">实现</a><a href="#results">实验与结果</a><a href="#demo">演示</a><a href="#contribution">个人贡献</a>
+</nav>
+
+<section id="motivation">
   <div class="wrap">
-    <h2><span class="num">01</span>两条路线</h2>
+    <h2>项目动机</h2>
+    <p>在同一批 SO-101 示范上练习图像与点云两条策略路线，并完成数据对齐、训练和部署。</p>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <h2>技术路线</h2>
+    <h3>两条路线</h3>
     <p class="sec-sub">
-      同一份数据、同一套评测协议，唯一变量是观测模态。
-      观测步数、动作视界、执行步数与扩散步数全部对齐，所以两边的差异可以归因到输入。
+      两条路线使用同一批示范，并对齐观测步数、动作视界、执行步数与扩散步数。本文给出 DP 的开环评测和 DP3 的训练损失，两项数值来自不同阶段，不能用来比较策略表现。
     </p>
     <div class="cards">
       <div class="card">
@@ -54,22 +80,17 @@
       </div>
       <div class="card">
         <h4>DP3 · 点云</h4>
-        <p>额外接入 2048 点云，PointNet 逐点编码后与图像特征融合，再把条件注入 DDPM。训练 20,000 步，最佳 loss 0.002695。</p>
+        <p>额外接入 2048 点云，PointNet 逐点编码后与图像特征融合，再把条件注入 DDPM。训练 20,000 步，最低训练损失 0.002695。</p>
       </div>
     </div>
     <p>
       选择逻辑：图像路线部署成本低、对相机标定不敏感；点云路线把几何从「隐式学习」变成「显式输入」，
-      在需要精确空间关系的抓取任务上更有优势，代价是必须有一整套深度采集与标定管线。
+      适用于评估抓取任务中的几何输入，同时需要深度采集与标定管线。
     </p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2><span class="num">02</span>DP3 结构</h2>
+    <h3>DP3 结构</h3>
     <p class="sec-sub">点云、图像、状态三路编码，融合后驱动条件扩散生成动作序列。</p>
     <figure>
-      <img src="assets/dp3arch.png" alt="DP3 网络结构">
+      <img src="assets/web/dp3arch.webp" alt="DP3 网络结构" width="2108" height="1189" loading="lazy" decoding="async">
       <figcaption>点云与图像各 128 维，拼接后 256 维作为扩散模型的条件向量</figcaption>
     </figure>
     <ul class="pts">
@@ -80,9 +101,10 @@
   </div>
 </section>
 
-<section>
+<section id="implementation">
   <div class="wrap">
-    <h2><span class="num">03</span>几何链路</h2>
+    <h2>实现</h2>
+    <h3>几何链路</h3>
     <p class="sec-sub">点云不是现成的，是从相机画面一步步算出来的。这部分全部自行实现。</p>
 
     <h3>3.1 正运动学</h3>
@@ -102,33 +124,17 @@
     <h3>3.3 点云重建</h3>
     <p>深度图过滤无效值后按针孔模型反投影，再用外参变换到基座系，最后裁剪工作空间并体素下采样到固定点数。</p>
     <figure>
-      <img src="assets/pointcloud_hero.jpg" alt="相机画面与点云重建对照">
+      <img src="assets/web/pointcloud_hero.webp" alt="相机画面与点云重建对照" width="1600" height="642" loading="lazy" decoding="async">
       <figcaption>左：点云来源的原始画面；右：由它反投影得到的点云（已变换到机器人基座坐标系）</figcaption>
     </figure>
   </div>
 </section>
 
-<section>
+<section id="results">
   <div class="wrap">
-    <h2><span class="num">04</span>真机与仿真</h2>
-    <p class="sec-sub">SO-101 真机执行抓取任务；RoboTwin 仿真验证双臂顺序任务。</p>
-    <div class="figrow">
-      <div class="video-block">
-        <video src="assets/real_so101_small.mp4" muted playsinline preload="metadata" loop controls></video>
-        <div class="video-cap">SO-101 真机 · 抓取任务</div>
-      </div>
-      <div class="video-block">
-        <video src="assets/robotwin_dual.mp4" muted playsinline preload="metadata" loop controls></video>
-        <div class="video-cap">RoboTwin 仿真 · 双臂任务</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2><span class="num">05</span>数据与训练</h2>
-    <table>
+    <h2>实验与结果</h2>
+    <h3>数据与训练</h3>
+    <div class="table-scroll" role="region" aria-label="实验数据表，可横向滚动" tabindex="0"><table>
       <tr><th>项目</th><th>数值</th></tr>
       <tr><td>episode 数</td><td>53</td></tr>
       <tr><td>总帧数 / 帧率</td><td>16,977 / 15 FPS</td></tr>
@@ -136,7 +142,7 @@
       <tr><td>点云帧数</td><td>16,977（与视频帧一一对应）</td></tr>
       <tr><td>DP 训练</td><td>20,000 步，batch 8，lr 2e-4</td></tr>
       <tr><td>DP3 训练</td><td>20,000 步，batch 8，lr 2e-4 → 5e-5 分段衰减</td></tr>
-    </table>
+    </table></div>
     <div class="cards">
       <div class="card"><h4>数据处理</h4><p>按 (episode, frame) 索引加载预计算点云，解决帧裁剪导致的错位；16,977 帧点云用内存映射，避免全量驻留。</p></div>
       <div class="card"><h4>开环评测</h4><p>10 条轨迹 × 25 帧共 250 帧，平均归一化误差 0.0252 ± 0.0081，10/10 条轨迹误差小于 0.05。</p></div>
@@ -144,10 +150,36 @@
   </div>
 </section>
 
+<section id="demo">
+  <div class="wrap">
+    <h2>演示</h2>
+    <h3>真机与仿真</h3>
+    <p class="sec-sub">SO-101 真机执行抓取任务；RoboTwin 仿真验证双臂顺序任务。</p>
+    <div class="figrow">
+      <div class="video-block">
+        <video src="assets/real_so101_small.mp4" controls muted playsinline preload="none" poster="assets/web/real_so101_small-poster.webp" width="640" height="480" style="--media-ratio:640 / 480" aria-label="SO-101 真机执行抓取"><a href="assets/real_so101_small.mp4">打开视频：SO-101 真机执行抓取</a></video>
+        <div class="video-cap">SO-101 真机 · 抓取任务</div>
+      </div>
+      <div class="video-block">
+        <video src="assets/robotwin_dual.mp4" controls muted playsinline preload="none" poster="assets/web/robotwin_dual-poster.webp" width="512" height="208" style="--media-ratio:512 / 208" aria-label="RoboTwin 双臂任务仿真"><a href="assets/robotwin_dual.mp4">打开视频：RoboTwin 双臂任务仿真</a></video>
+        <div class="video-cap">RoboTwin 仿真 · 双臂任务</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contribution">
+  <div class="wrap">
+    <h2>个人贡献</h2>
+    <p>独立完成 SO-101 正运动学、AprilTag 手眼标定、图像与点云对齐，以及策略训练和部署。公开结果包括 DP 开环误差、DP3 训练损失以及真机和仿真演示。</p>
+  </div>
+</section>
+</main>
+
 <div class="wrap">
   <footer>
     <span>© 2026 水鹏云</span>
-    <a href="index.html">← 返回作品集</a>
+    <div class="site-footer-links"><a href="home/">个人主页</a><a href="./">作品集</a><a href="https://github.com/shuipy0228-arch">GitHub</a></div>
   </footer>
 </div>
 

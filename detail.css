@@ -115,3 +115,28 @@ footer a:hover{color:var(--accent)}
   table{font-size:12.5px}
   th,td{padding:9px 10px}
 }
+
+:root {
+  --bg: var(--site-dark);
+  --accent: var(--site-accent);
+  --fg-faint: #a4afbc;
+  --sans: var(--site-sans);
+  --mono: var(--site-mono);
+}
+.topbar-in { min-height: var(--site-nav-height); height: auto; }
+.top-home { color: var(--fg-dim); white-space: nowrap; }
+.top-home:hover, .project-nav a:hover { color: var(--accent); }
+.project-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; padding-block: 12px 28px; font-size: 13.5px; }
+.project-nav a { color: var(--fg-dim); text-decoration: underline; text-underline-offset: .25em; }
+figure img, .video-block video, .card { border-radius: var(--site-radius); }
+section h3:first-of-type { margin-top: 13px; }
+.video-block video { aspect-ratio: var(--media-ratio, 16 / 9); object-fit: contain; }
+@media (max-width: 420px) {
+  .topbar-in { gap: 12px; }
+  .crumb { font-size: 10px; }
+  .project-nav { gap: 8px 12px; }
+}
+.table-scroll { max-width: 100%; overflow-x: auto; margin-block: 24px; }
+.table-scroll table { margin: 0; }
+.video-block video { max-height: min(70vh, 640px); }
+p code, li code, td code { overflow-wrap: anywhere; }

@@ -1,0 +1,20 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.ssh/
+.aws/
+
+# Local build and runtime files
+__pycache__/
+*.pyc
+.venv/
+*.log
+tmp/
+.cache/

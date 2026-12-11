@@ -3,21 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>端侧动作识别与跌倒预警 · 水鹏云</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0b0d'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%237dd3c0'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<title>STM32N6 端侧动作识别 | 水鹏云</title>
+<meta name="description" content="STM32N6 上的六类动作识别、NPU / CPU 级联与 int8 部署。">
+<link rel="canonical" href="https://shuipy0228-arch.github.io/portfolio/p4-edge.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="STM32N6 端侧动作识别 | 水鹏云">
+<meta property="og:description" content="STM32N6 上的六类动作识别、NPU / CPU 级联与 int8 部署。">
+<meta property="og:url" content="https://shuipy0228-arch.github.io/portfolio/p4-edge.html">
+<meta property="og:image" content="https://shuipy0228-arch.github.io/portfolio/assets/stm32_5actions.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+
 <link rel="stylesheet" href="detail.css">
 </head>
 <body>
+<a class="site-skip" href="#main">跳到正文</a>
 
 <div class="topbar">
   <div class="topbar-in">
     <a class="back" href="index.html">← 作品集</a>
+    <a class="top-home" href="home/">个人主页</a>
     <span class="crumb">PROJECT 05 / EDGE ACTION RECOGNITION</span>
   </div>
 </div>
 
-<header class="hero">
+<main id="main">
+<header class="hero" id="overview">
   <div class="wrap">
     <div class="eyebrow"><span class="dot"></span>2025.06 — 2025.09 · 大学生创新创业训练计划</div>
     <h1>面向银发经济的<br>端侧动作识别与跌倒预警</h1>
@@ -32,7 +47,7 @@
       <span class="pill">int8 量化 + 剪枝</span>
     </div>
     <div class="metrics">
-      <div class="metric"><div class="k">识别准确率</div><div class="v">90.4%</div><div class="n">板端实测</div></div>
+      <div class="metric"><div class="k">板端报告准确率</div><div class="v">90.4%</div><div class="n">公开项目报告值；样本口径未披露</div></div>
       <div class="metric"><div class="k">端到端</div><div class="v">36 ms</div><div class="n">16 FPS</div></div>
       <div class="metric"><div class="k">模型输入</div><div class="v">1×11×34</div><div class="n">int8 → 6 类</div></div>
       <div class="metric"><div class="k">权重</div><div class="v">12.2 KB</div><div class="n">较 float 降 74.1%</div></div>
@@ -40,29 +55,26 @@
   </div>
 </header>
 
-<section>
+<nav class="project-nav wrap" aria-label="项目章节">
+  <a href="#overview">概述</a><a href="#motivation">项目动机</a><a href="#approach">技术路线</a><a href="#implementation">实现</a><a href="#results">实验与结果</a><a href="#demo">演示</a><a href="#contribution">个人贡献</a>
+</nav>
+
+<section id="motivation">
   <div class="wrap">
-    <h2><span class="num">01</span>板端实机</h2>
-    <p class="sec-sub">STM32N6570-DK 上实时跑两级模型，屏幕左下角显示当前推理耗时。</p>
-    <div class="video-block">
-      <video src="assets/stm32_demo.mp4" muted playsinline preload="metadata" loop controls></video>
-      <div class="video-cap">开发板实机 · 实时骨骼与动作分类</div>
-    </div>
-    <figure>
-      <img src="assets/stm32_5actions.jpg" alt="五类动作板端识别结果">
-      <figcaption>fall / squat / stand / run / walk 五类动作的板端识别画面，画面底部为推理耗时</figcaption>
-    </figure>
+    <h2>项目动机</h2>
+    <p>在一颗 MCU 上完成姿态估计和动作分类，原始图像留在设备端。</p>
   </div>
 </section>
 
-<section>
+<section id="approach">
   <div class="wrap">
-    <h2><span class="num">02</span>两级级联</h2>
+    <h2>技术路线</h2>
+    <h3>两级级联</h3>
     <p class="sec-sub">一个做「看见人」，一个做「看懂动作」。两级跑在同一颗 MCU 上，喂给不同的处理单元。</p>
     <ul class="pts">
       <li><b>第一级 · 姿态估计</b>：YOLO11n-Pose 单阶段输出 17 个 COCO 关键点，int8 量化后部署到 NPU。</li>
       <li><b>第二级 · 时序分类</b>：1D-CNN 对 11 帧滑窗（34 维/帧）做 6 类分类，跑在 CPU 上。</li>
-      <li><b>为什么分开</b>：姿态模型算力需求大、卷积多，适合 NPU；分类模型只有 69.7k MACC，放 CPU 更快，且两级互不阻塞。</li>
+      <li><b>为什么分开</b>：姿态模型算力需求大、卷积多，适合 NPU；分类模型只有 69.7k MACC，由 CPU 完成分类。</li>
       <li><b>滑窗保护</b>：本帧有效关键点少于 3 个就丢弃，不写进滑窗，避免遮挡帧污染时序特征。</li>
     </ul>
     <pre><code>// 滑窗满 11 帧后展开成 374 维，按量化参数转 int8
@@ -72,12 +84,7 @@ int32_t q = (int32_t)roundf(val / input_scale) + input_zero_point;
 
 // 推理后反量化取 argmax
 const char* class_names[] = {"fall","rise","run","squat","stand","walk"};</code></pre>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2><span class="num">03</span>体型归一化</h2>
+    <h3>体型归一化</h3>
     <p class="sec-sub">同一个人在不同距离、不同受试者之间，关键点的绝对分布差异很大，分类器会把体型当成特征。</p>
     <p>
       做法是以<strong>左右肩-胯距离的均值</strong>作为躯干长度基准，逐帧平移、按躯干长度缩放，
@@ -96,12 +103,13 @@ const char* class_names[] = {"fall","rise","run","squat","stand","walk"};</code>
   </div>
 </section>
 
-<section>
+<section id="implementation">
   <div class="wrap">
-    <h2><span class="num">04</span>压缩与量化</h2>
+    <h2>实现</h2>
+    <h3>压缩与量化</h3>
     <p class="sec-sub">板端只有几十 KB 的 RAM 可用，模型必须先压再上。</p>
     <figure>
-      <img src="assets/edge/perf.png" alt="板端资源与端到端指标">
+      <img src="assets/web/edge-perf.webp" alt="板端资源与端到端指标" width="1870" height="663" loading="lazy" decoding="async">
       <figcaption>左：1D-CNN 板端占用（STEdge AI 报告）；右：整机端到端指标</figcaption>
     </figure>
     <div class="cards">
@@ -111,21 +119,38 @@ const char* class_names[] = {"fall","rise","run","squat","stand","walk"};</code>
   </div>
 </section>
 
-<section>
+<section id="results">
   <div class="wrap">
-    <h2><span class="num">05</span>训练过程</h2>
-    <p class="sec-sub">100 epoch 的实际训练日志：验证准确率在 epoch 88 达到峰值 83.7%，末段趋于收敛。</p>
+    <h2>实验与结果</h2>
+    <h3>训练过程</h3>
+    <p class="sec-sub">训练日志中的验证集准确率在第 88 个 epoch 达到 83.7%（共训练 100 个 epoch）。90.4% 是公开材料中的板端报告值，现有页面没有给出其样本数、划分或统计方式，无法与训练验证集结果直接比较。</p>
     <figure>
-      <img src="assets/edge/training.png" alt="训练与验证曲线">
+      <img src="assets/web/edge-training.webp" alt="训练与验证曲线" width="1938" height="714" loading="lazy" decoding="async">
       <figcaption>左：准确率曲线（峰值标注为验证集）；右：loss 曲线，训练与验证同步下降</figcaption>
     </figure>
   </div>
 </section>
 
-<section>
+<section id="demo">
   <div class="wrap">
-    <h2><span class="num">06</span>完整闭环</h2>
-    <p class="sec-sub">从零到板端可运行，中间每一步都自己走过一遍。</p>
+    <h2>演示</h2>
+    <h3>板端实机</h3>
+    <p class="sec-sub">STM32N6570-DK 上实时跑两级模型，屏幕左下角显示当前推理耗时。</p>
+    <div class="video-block">
+      <video src="assets/stm32_demo.mp4" controls muted playsinline preload="none" poster="assets/web/stm32_demo-poster.webp" width="540" height="960" style="--media-ratio:540 / 960" aria-label="STM32N6 板端动作识别演示"><a href="assets/stm32_demo.mp4">打开视频：STM32N6 板端动作识别演示</a></video>
+      <div class="video-cap">开发板实机 · 实时骨骼与动作分类</div>
+    </div>
+    <figure>
+      <img src="assets/web/stm32_5actions.webp" alt="六类模型的五类板端识别示例" width="1000" height="1034" loading="lazy" decoding="async">
+      <figcaption>图中是 fall、squat、stand、run、walk 五类的识别画面。模型还包含 rise，共输出六类。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="contribution">
+  <div class="wrap">
+    <h2>个人贡献</h2>
+    <p class="sec-sub">我负责数据标注工具、分类训练与量化，并完成模型烧录及板端验证。</p>
     <div class="cards">
       <div class="card"><h4>采集与标注</h4><p>PyQt 界面做视频抽帧、YOLO 关键点提取、滑窗切分与 CSV 落盘，标签按视频区间批量指定。</p></div>
       <div class="card"><h4>训练与量化</h4><p>Keras 训练 → TFLite int8 量化 → 推理自检；量化参数与板端 C 代码保持一致。</p></div>
@@ -134,11 +159,12 @@ const char* class_names[] = {"fall","rise","run","squat","stand","walk"};</code>
     </div>
   </div>
 </section>
+</main>
 
 <div class="wrap">
   <footer>
     <span>© 2026 水鹏云</span>
-    <a href="index.html">← 返回作品集</a>
+    <div class="site-footer-links"><a href="home/">个人主页</a><a href="./">作品集</a><a href="https://github.com/shuipy0228-arch">GitHub</a></div>
   </footer>
 </div>
 

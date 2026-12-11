@@ -111,3 +111,24 @@ nav .github-link { margin-inline-start: 4px; padding-inline-start: 20px; border-
   .header-inner { flex-wrap: wrap; gap: 0; justify-content: flex-start; padding-block: 6px; }
   .header-inner nav { width: 100%; justify-content: space-between; }
 }
+
+:root {
+  --blue-dark: var(--site-ink);
+  --sans: var(--site-sans);
+}
+.header-inner { min-height: var(--site-nav-height); }
+.hero-name { margin-top: 12px; color: #f4f8ff; font-size: 20px; }
+.hero .interests { margin-top: 5px; color: var(--site-accent); font-weight: 600; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.hero-links a { color: #edf6ff; }
+.hero-links a:hover { color: var(--site-accent); }
+.interest-heading { margin-top: 14px; font-size: 15px; }
+.interest-list { display: flex; flex-wrap: wrap; gap: 4px 22px; list-style: none; padding: 0; margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.research-copy .tech-line, .project .tech-line { color: var(--blue); margin-top: 6px; font-size: 13px; }
+.project img, .research-media :is(img, video) { border-radius: var(--site-radius); box-shadow: var(--site-shadow); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.hero :focus-visible { outline-color: var(--site-accent); }
+@media (max-width: 670px) {
+  .header-inner { min-height: 60px; }
+  .project .tech-line { grid-column: 2; margin-top: 0; }
+}

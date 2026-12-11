@@ -1,0 +1,43 @@
+:root {
+  --site-accent: #83decb;
+  --site-ink: #13283d;
+  --site-dark: #0c1521;
+  --site-nav-height: 64px;
+  --site-radius: 12px;
+  --site-shadow: 0 8px 22px rgba(4, 19, 35, .08);
+  --site-sans: Inter, system-ui, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --site-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html { scroll-padding-top: calc(var(--site-nav-height) + 14px); }
+.site-skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  transform: translateY(-150%);
+  color: var(--site-ink);
+  background: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.site-skip:focus { transform: none; }
+:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 4px; }
+.site-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  border: 1px solid currentColor;
+  border-radius: calc(var(--site-radius) - 4px);
+  padding: 6px 12px;
+  text-decoration: none;
+  line-height: 1.5;
+}
+.site-button:hover { text-decoration: underline; text-underline-offset: .2em; }
+.site-footer-links { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.site-footer-links a:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
