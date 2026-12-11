@@ -8,7 +8,7 @@
 - 面向银发经济的端侧动作识别与跌倒预警
 - 基于 LeRobot 的模仿学习策略（DP 与 DP3）
 
-在线访问：https://shuipy0228-arch.github.io/portfolio/
+[个人主页](https://shuipy0228-arch.github.io/portfolio/home/) · [完整作品集](https://shuipy0228-arch.github.io/portfolio/)
 
 ## 本地预览
 
