@@ -35,8 +35,7 @@ nav .github-link { margin-inline-start: 4px; padding-inline-start: 20px; border-
 .hero-grid { display: grid; grid-template-columns: 4.25fr 7fr; align-items: stretch; min-height: 372px; }
 .hero-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 44px 26px 50px 0; }
 .hero h1 { font: 700 clamp(3.75rem, 6.3vw, 6rem)/1.15 var(--serif); letter-spacing: .045em; }
-.affiliation { margin-top: 21px; font-size: 19px; }
-.interests { margin-top: 8px; color: #cad8ee; font-size: 15px; }
+.interests { margin-top: 16px; color: #cad8ee; font-size: 15px; }
 .hero-figure { position: relative; isolation: isolate; min-width: 0; overflow: hidden; }
 .hero-figure img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center; }
 .hero-figure::after { content: ""; position: absolute; z-index: 0; inset: 0; background: linear-gradient(0deg, rgb(9 21 40 / .72), transparent 32%); pointer-events: none; }
@@ -94,8 +93,7 @@ nav .github-link { margin-inline-start: 4px; padding-inline-start: 20px; border-
   .hero-grid { padding-bottom: 18px; }
   .hero-text { padding-block: 34px 24px; }
   .hero h1 { font-size: clamp(3.1rem, 12vw, 4.7rem); }
-  .affiliation { margin-top: 13px; font-size: 17px; }
-  .interests { margin-top: 4px; }
+  .interests { margin-top: 10px; }
   .hero-figure { aspect-ratio: 16 / 9; }
   .hero-figure figcaption { bottom: 9px; inset-inline: 10px; font-size: 12px; }
   .section-layout { padding-block: 31px; gap: 17px; }
