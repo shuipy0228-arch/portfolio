@@ -3,19 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>具身智能离线证据检索系统 | 水鹏云</title>
+<title>具身智能离线证据检索系统</title>
 <meta name="description" content="本地检索论文、手册与实验记录。包含检索融合、领域微调阶段的评测，以及证据门控和可引用回答。">
 <link rel="canonical" href="https://shuipy0228-arch.github.io/portfolio/p1-rag.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="具身智能离线证据检索系统 | 水鹏云">
+<meta property="og:title" content="具身智能离线证据检索系统">
 <meta property="og:description" content="本地检索论文、手册与实验记录。包含检索融合、领域微调阶段的评测，以及证据门控和可引用回答。">
 <meta property="og:url" content="https://shuipy0228-arch.github.io/portfolio/p1-rag.html">
 <meta property="og:image" content="https://shuipy0228-arch.github.io/portfolio/assets/rag/systems.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="site.css">
 
 <link rel="stylesheet" href="detail.css">
@@ -25,8 +22,8 @@
 
 <div class="topbar">
   <div class="topbar-in">
-    <a class="back" href="index.html">← 作品集</a>
-    <a class="top-home" href="home/">个人主页</a>
+    <a class="back" href="index.html#p1-rag">← 作品集</a>
+    <a class="top-home" href="home/index.html">个人主页</a>
     <span class="crumb">PROJECT 03 / RAG</span>
   </div>
 </div>
@@ -34,50 +31,45 @@
 <main id="main">
 <header class="hero" id="overview">
   <div class="wrap">
-    <div class="eyebrow"><span class="dot"></span>2026.09 — 2026.10 · 个人项目</div>
-    <h1>具身智能领域的<br>离线证据检索系统</h1>
-    <p class="lede">
-      在完全离线、不依赖真机与外部 API 的条件下，对论文、机器人手册、实验记录做可溯源的检索作答。
-      BM25、稠密向量与知识图谱三路召回，RRF 融合，再由证据充分性门控决定是否作答。
-    </p>
+    <div class="eyebrow">知识检索 &nbsp; / &nbsp; 2026.09 — 2026.10</div>
+    <h1>具身智能离线证据检索</h1>
+    <p class="lede">我为论文、机器人手册和实验记录搭建了离线检索服务。系统先检索可引用的原文，再判断证据是否足够。检索质量和拒答表现分别评测。</p>
     <div class="hero-meta">
-      <span class="pill hi">Recall@5 0.668</span>
-      <span class="pill">P95 19 ms</span>
-      <span class="pill">拒答率 87.5%</span>
-      <span class="pill">1117 题核验集</span>
+      <a class="pill hi" href="#demo">查看问答界面 ↓</a>
+      <a class="pill" href="#results">实验与结果 ↓</a>
     </div>
     <div class="metrics">
-      <div class="metric"><div class="k">Recall@5</div><div class="v">0.668</div><div class="n">基线 v0 为 0.206</div></div>
+      <div class="metric"><div class="k">Recall@5</div><div class="v">0.668</div><div class="n">1,117 题，基线 0.206</div></div>
       <div class="metric"><div class="k">nDCG@10</div><div class="v">0.563</div><div class="n">基线 0.184</div></div>
-      <div class="metric"><div class="k">检索 P95</div><div class="v">19 ms</div><div class="n">向量微调后；v0 为 876 ms</div></div>
-      <div class="metric"><div class="k">无答案题拒答</div><div class="v">87.5%</div><div class="n">门控前 0%</div></div>
+      <div class="metric"><div class="k">检索延迟 P95</div><div class="v">19 ms</div><div class="n">仅计检索阶段</div></div>
+      <div class="metric"><div class="k">无答案题正确拒答</div><div class="v">14 / 16</div><div class="n">66 题端到端评测的子集</div></div>
     </div>
   </div>
 </header>
 
 <nav class="project-nav wrap" aria-label="项目章节">
-  <a href="#overview">概述</a><a href="#motivation">项目动机</a><a href="#approach">技术路线</a><a href="#implementation">实现</a><a href="#results">实验与结果</a><a href="#demo">演示</a><a href="#contribution">个人贡献</a>
+  <a href="#motivation">问题</a><a href="#approach">技术路线</a><a href="#implementation">实现</a><a href="#results">实验与结果</a><a href="#demo">演示</a><a href="#contribution">个人贡献</a>
 </nav>
 
 <section id="motivation">
   <div class="wrap">
-    <h2>项目动机</h2>
-    <p>论文、手册和实验记录需要可溯源的证据检索。系统将是否找得到证据与是否应当回答分开评估。</p>
+    <h2>问题</h2>
+    <p>机器人手册中的型号、论文中的改写和实验记录中的简称，往往指向同一对象。如何在本地资料中找到原文，又让系统在缺少证据时拒答？</p>
   </div>
 </section>
 
 <section id="approach">
   <div class="wrap">
     <h2>技术路线</h2>
-    <h3>系统怎么跑</h3>
-    <p class="sec-sub">一次查询经过路由、三路召回、融合、Agent 层处理，最后被门控决定「回答还是拒答」。</p>
+    <h3>查询与证据筛选</h3>
+    <p class="sec-sub">每次查询都运行关键词和向量检索。命中特定实体时，系统会追加图谱检索，再按排名融合候选文段。</p>
     <figure>
-      <img src="assets/web/rag-pipeline.webp" alt="检索链路架构" width="2125" height="1105" loading="lazy" decoding="async">
+      <a class="full-image" href="assets/web/rag-pipeline.webp" title="查看原图"><img src="assets/web/rag-pipeline.webp" alt="检索链路架构" width="2125" height="1105" loading="lazy" decoding="async"></a>
       <figcaption>检索链路：路由 → 三路召回 → RRF 融合 → Agent 层 → 门控 → 带引用作答</figcaption>
     </figure>
     <ul class="pts">
-      <li><b>三路召回各管一段</b>：BM25 对术语精确、稠密向量对改写友好、知识图谱提供实体间关系；单路都有盲区，所以用 RRF 按名次融合。</li>
-      <li><b>路由是加法式而非分类器</b>：BM25 + Dense 恒为基座，只在命中英文大写词或重复中文专名时追加图谱路。规则可单测。</li>
+      <li><b>召回分工</b>：BM25 对术语精确、稠密向量对改写友好、知识图谱提供实体间关系；单路都有盲区，所以用 RRF 按名次融合。</li>
+      <li><b>路由规则</b>：BM25 + Dense 恒为基座，只在命中英文大写词或重复中文专名时追加图谱路。规则可单测。</li>
       <li><b>拒答放在 Agent 层</b>：由 LLM 判断证据是否足以回答，判 no 直接拒答。本项目对门控和微调做了分别评估。</li>
     </ul>
   </div>
@@ -87,9 +79,9 @@
   <div class="wrap">
     <h2>实现</h2>
     <h3>领域微调</h3>
-    <p class="sec-sub">用合成 QA 对 bge-m3 做对比学习微调（MNRL + 批内负例，2 epoch），用于这组领域微调实验。</p>
+    <p class="sec-sub">用合成 QA 对 bge-m3 做对比学习微调（MNRL + 批内负例，2 epoch）。</p>
     <figure>
-      <img src="assets/web/rag-finetune.webp" alt="微调前后对比" width="1870" height="731" loading="lazy" decoding="async">
+      <a class="full-image" href="assets/web/rag-finetune.webp" title="查看原图"><img src="assets/web/rag-finetune.webp" alt="微调前后对比" width="1870" height="731" loading="lazy" decoding="async"></a>
       <figcaption>Recall@5 +0.166、Recall@10 +0.217、nDCG@10 +0.119；同时 P95 从 125 ms 降到 19 ms</figcaption>
     </figure>
     <pre><code># 微调核心：批内其他 query 的正例即作为负例
@@ -104,13 +96,13 @@ model.fit(train_objectives=[(loader, loss)], epochs=2,
   <div class="wrap">
     <h2>实验与结果</h2>
     <h3>指标对比</h3>
-    <p class="sec-sub">同一套 1117 题核验集上，六种方案的检索质量。两路 RRF 相比 v0 把 Recall@5 从 0.206 提到 0.502。</p>
+    <p class="sec-sub">在同一套 1,117 题核验集上，两路 RRF 将 Recall@5 从基线的 0.206 提至 0.502。领域微调后达到 0.668，较融合方案再提高 0.166。</p>
     <figure>
-      <img src="assets/web/rag-systems.webp" alt="六套检索方案指标对比" width="1870" height="918" loading="lazy" decoding="async">
+      <a class="full-image" href="assets/web/rag-systems.webp" title="查看原图"><img src="assets/web/rag-systems.webp" alt="六套检索方案指标对比" width="1870" height="918" loading="lazy" decoding="async"></a>
       <figcaption>Recall@5 / nDCG@10 / MRR@10 三项指标，颜色区分指标而非方案</figcaption>
     </figure>
     <figure>
-      <img src="assets/web/rag-bytype.webp" alt="分题型增益" width="1462" height="781" loading="lazy" decoding="async">
+      <a class="full-image" href="assets/web/rag-bytype.webp" title="查看原图"><img src="assets/web/rag-bytype.webp" alt="分题型增益" width="1462" height="781" loading="lazy" decoding="async"></a>
       <figcaption>按题型拆分：单证据题 +0.301，多跳题 +0.186，两类都有明显提升</figcaption>
     </figure>
     <h3>延迟</h3>
@@ -120,23 +112,23 @@ model.fit(train_objectives=[(loader, loss)], epochs=2,
       <tbody><tr><td>初始基线 v0</td><td>876 ms</td></tr><tr><td>向量模型微调前的实验配置</td><td>125 ms</td></tr><tr><td>向量模型微调后的实验配置</td><td>19 ms</td></tr></tbody>
     </table></div>
     <figure>
-      <img src="assets/web/rag-latency.webp" alt="P95 延迟对比" width="1870" height="612" loading="lazy" decoding="async">
+      <a class="full-image" href="assets/web/rag-latency.webp" title="查看原图"><img src="assets/web/rag-latency.webp" alt="P95 延迟对比" width="1870" height="612" loading="lazy" decoding="async"></a>
       <figcaption>纵轴为对数刻度。初始 v0 为 876 ms，向量模型微调前的实验配置为 125 ms，微调后配置为 19 ms。</figcaption>
     </figure>
     <h3>门控拒答</h3>
-    <p class="sec-sub">端到端 66 题（其中 16 道无答案），检验「不知道就拒答」这件事是否真的做到。</p>
+    <p class="sec-sub">另用 66 道题做端到端评测，其中 16 道没有答案。正确拒答率只统计这 16 道。</p>
     <figure>
-      <img src="assets/web/rag-gating.webp" alt="端到端门控表现" width="1462" height="663" loading="lazy" decoding="async">
+      <a class="full-image" href="assets/web/rag-gating.webp" title="查看原图"><img src="assets/web/rag-gating.webp" alt="端到端门控表现" width="1462" height="663" loading="lazy" decoding="async"></a>
       <figcaption>无答案题正确拒答 87.5%；引用支持率 0.36 反映生成侧仍有提升空间</figcaption>
     </figure>
     <div class="cards">
       <div class="card">
-        <h4>为什么不做进 DPO</h4>
-        <p>拒答样本仅 72 条、接受样本 973 条，信号被完全淹没。三轮 DPO 后拒答率始终为 0，改用证据门控后，在 16 道无答案题中正确拒答 14 道。</p>
+        <h4>从 DPO 到证据门控</h4>
+        <p>拒答样本仅 72 条、接受样本有 973 条。三轮 DPO 后拒答率始终为 0，改用证据门控后，在 16 道无答案题中正确拒答 14 道。</p>
       </div>
       <div class="card">
         <h4>门控的代价</h4>
-        <p>判定器对已召回 gold 的题约有 39% 误拒。改进方向是更强的判定器，或判定与生成用不同模型。</p>
+        <p>对已经召回标准证据的问题，判定器仍误拒了约 39%。改进方向是更强的判定器，或判定与生成用不同模型。</p>
       </div>
     </div>
   </div>
@@ -151,7 +143,7 @@ model.fit(train_objectives=[(loader, loss)], epochs=2,
       支持离线抽取与服务器 LLM 两种模式，后者走完整链路——路由 → 检索 → 低置信改写 → 证据充分性门控 → 带引用作答。
     </p>
     <figure>
-      <img src="assets/web/rag-rag_ui_answer.webp" alt="问答界面：回答带编号引用" width="1400" height="942" loading="lazy" decoding="async">
+      <a class="full-image" href="assets/web/rag-rag_ui_answer.webp" title="查看原图"><img src="assets/web/rag-rag_ui_answer.webp" alt="问答界面：回答带编号引用" width="1400" height="942" loading="lazy" decoding="async"></a>
       <figcaption>回答携带 [n] 编号引用，顶部横幅显示当前运行模式（LLM 模式 = 服务器推理完整链路）</figcaption>
     </figure>
   </div>
@@ -169,12 +161,13 @@ model.fit(train_objectives=[(loader, loss)], epochs=2,
     </div>
   </div>
 </section>
+<div class="wrap"><a class="next" href="p3-cube.html"><span>下一个项目</span>双臂二指解魔方机器人 →</a></div>
 </main>
 
 <div class="wrap">
   <footer>
-    <span>© 2026 水鹏云</span>
-    <div class="site-footer-links"><a href="home/">个人主页</a><a href="./">作品集</a><a href="https://github.com/shuipy0228-arch">GitHub</a></div>
+    <span>© 2026</span>
+    <div class="site-footer-links"><a href="home/index.html">个人主页</a><a href="index.html">作品集</a><a href="https://github.com/shuipy0228-arch">GitHub</a></div>
   </footer>
 </div>
 

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 310" font-family="Consolas, Microsoft YaHei, sans-serif" fill="#c6d4dc">
+<rect width="600" height="310" fill="#101f2a"/>
+<g stroke="#263c47"><path d="M48 86h504M48 136h504M48 186h504M48 236h504"/></g>
+<text x="50" y="52" font-size="23" fill="#f1f6f8">Recall@5</text>
+<path d="M86 236v-41.2h98V236" fill="#59748b"/>
+<path d="M251 236V135.6h98V236" fill="#6b9ea9"/>
+<path d="M416 236V102.4h98V236" fill="#78dfc9"/>
+<g text-anchor="middle" font-size="23"><text x="135" y="181">0.206</text><text x="300" y="122">0.502</text><text x="465" y="88" fill="#83decb">0.668</text></g>
+<g text-anchor="middle" font-size="20"><text x="135" y="270">基线</text><text x="300" y="270">两路融合</text><text x="465" y="270">向量微调</text></g>
+</svg>

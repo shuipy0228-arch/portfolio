@@ -3,19 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LeRobot 模仿学习：DP 与 DP3 | 水鹏云</title>
+<title>LeRobot 模仿学习：DP 与 DP3</title>
 <meta name="description" content="基于 SO-101 的图像与点云模仿学习项目，包含手眼标定、策略训练与真机演示。">
 <link rel="canonical" href="https://shuipy0228-arch.github.io/portfolio/p5-lerobot.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="LeRobot 模仿学习：DP 与 DP3 | 水鹏云">
+<meta property="og:title" content="LeRobot 模仿学习：DP 与 DP3">
 <meta property="og:description" content="基于 SO-101 的图像与点云模仿学习项目，包含手眼标定、策略训练与真机演示。">
 <meta property="og:url" content="https://shuipy0228-arch.github.io/portfolio/p5-lerobot.html">
 <meta property="og:image" content="https://shuipy0228-arch.github.io/portfolio/assets/pointcloud_hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="site.css">
 
 <link rel="stylesheet" href="detail.css">
@@ -25,8 +22,8 @@
 
 <div class="topbar">
   <div class="topbar-in">
-    <a class="back" href="index.html">← 作品集</a>
-    <a class="top-home" href="home/">个人主页</a>
+    <a class="back" href="index.html#p5-lerobot">← 作品集</a>
+    <a class="top-home" href="home/index.html">个人主页</a>
     <span class="crumb">PROJECT 02 / LEROBOT IMITATION</span>
   </div>
 </div>
@@ -34,35 +31,30 @@
 <main id="main">
 <header class="hero" id="overview">
   <div class="wrap">
-    <div class="eyebrow"><span class="dot"></span>2026.03 — 2026.04 · 个人项目</div>
-    <h1>基于 LeRobot 的<br>模仿学习策略：DP 与 DP3</h1>
-    <p class="lede">
-      在 SO-101 机械臂上实践两条模仿学习路线：DP（视觉-only）与 DP3（点云）。
-      从 URDF 正运动学、AprilTag 手眼标定、深度点云采集，到策略训练与部署评测，整条链路自行实现。
-    </p>
+    <div class="eyebrow">机器人学习 &nbsp; / &nbsp; 2026.03 — 2026.04</div>
+    <h1>SO-101 上的图像与点云模仿学习</h1>
+    <p class="lede">我在同一批机械臂示范上训练 DP 和 DP3。为了让点云与控制指令对应，我完成了手眼标定、深度反投影，以及图像、点云与动作的逐帧对齐。</p>
     <div class="hero-meta">
-      <span class="pill hi">DP 开环归一化误差 0.0252</span>
-      <span class="pill">DP3 训练损失 0.002695</span>
-      <span class="pill">16,977 帧</span>
-      <span class="pill">SO-101 + RealSense</span>
+      <a class="pill hi" href="#demo">观看演示 ↓</a>
+      <a class="pill" href="#results">实验与结果 ↓</a>
     </div>
     <div class="metrics">
-      <div class="metric"><div class="k">DP 开环归一化误差</div><div class="v">0.0252</div><div class="n">10 条 / 250 帧</div></div>
-      <div class="metric"><div class="k">DP3 最低训练损失</div><div class="v">0.002695</div><div class="n">20,000 步</div></div>
-      <div class="metric"><div class="k">数据规模</div><div class="v">16,977</div><div class="n">帧 / 53 episodes</div></div>
-      <div class="metric"><div class="k">点云帧数</div><div class="v">16,977</div><div class="n">与视频帧一一对应</div></div>
+      <div class="metric"><div class="k">SO-101 示范</div><div class="v">53 条</div><div class="n">采集帧率 15 FPS</div></div>
+      <div class="metric"><div class="k">点云对齐</div><div class="v">16,977 帧</div><div class="n">与图像逐帧对应</div></div>
+      <div class="metric"><div class="k">DP 开环归一化误差</div><div class="v">0.0252</div><div class="n">10 条轨迹，共 250 帧</div></div>
+      <div class="metric"><div class="k">DP3 最低训练损失</div><div class="v">0.002695</div><div class="n">训练 20,000 步</div></div>
     </div>
   </div>
 </header>
 
 <nav class="project-nav wrap" aria-label="项目章节">
-  <a href="#overview">概述</a><a href="#motivation">项目动机</a><a href="#approach">技术路线</a><a href="#implementation">实现</a><a href="#results">实验与结果</a><a href="#demo">演示</a><a href="#contribution">个人贡献</a>
+  <a href="#motivation">问题</a><a href="#approach">技术路线</a><a href="#implementation">实现</a><a href="#results">实验与结果</a><a href="#demo">演示</a><a href="#contribution">个人贡献</a>
 </nav>
 
 <section id="motivation">
   <div class="wrap">
-    <h2>项目动机</h2>
-    <p>在同一批 SO-101 示范上练习图像与点云两条策略路线，并完成数据对齐、训练和部署。</p>
+    <h2>问题</h2>
+    <p>图像能记录物体外观，深度信息能补充空间位置。要把两者用于抓取，首先要解决两个问题。相机里的点落在机械臂基座的什么位置？它对应哪一帧控制指令？</p>
   </div>
 </section>
 
@@ -75,28 +67,27 @@
     </p>
     <div class="cards">
       <div class="card">
-        <h4>DP · 视觉-only</h4>
+        <h4>DP · 图像</h4>
         <p>ResNet18 编码单目彩色图，与 6 维关节状态拼接后送入 1D U-Net 条件扩散。训练 20,000 步，开环误差 0.0252。</p>
       </div>
       <div class="card">
         <h4>DP3 · 点云</h4>
-        <p>额外接入 2048 点云，PointNet 逐点编码后与图像特征融合，再把条件注入 DDPM。训练 20,000 步，最低训练损失 0.002695。</p>
+        <p>每帧额外接入 2,048 个三维点，PointNet 逐点编码后与图像特征融合，再把条件注入 DDPM。训练 20,000 步，最低训练损失 0.002695。</p>
       </div>
     </div>
     <p>
-      选择逻辑：图像路线部署成本低、对相机标定不敏感；点云路线把几何从「隐式学习」变成「显式输入」，
-      适用于评估抓取任务中的几何输入，同时需要深度采集与标定管线。
+      图像策略只需要彩色图像和关节状态。点云策略显式输入几何信息，代价是额外的深度采集、外参标定和时间同步。
     </p>
     <h3>DP3 结构</h3>
     <p class="sec-sub">点云、图像、状态三路编码，融合后驱动条件扩散生成动作序列。</p>
     <figure>
-      <img src="assets/web/dp3arch.webp" alt="DP3 网络结构" width="2108" height="1189" loading="lazy" decoding="async">
-      <figcaption>点云与图像各 128 维，拼接后 256 维作为扩散模型的条件向量</figcaption>
+      <a class="full-image" href="assets/web/dp3arch.webp" title="查看原图"><img src="assets/web/dp3arch.webp" alt="DP3 网络结构" width="2108" height="1189" loading="lazy" decoding="async"></a>
+      <figcaption>默认编码器将点云、图像和状态分别编码为 128、128 和 64 维特征，拼接后再通过融合层映射到条件向量。</figcaption>
     </figure>
     <ul class="pts">
-      <li><b>PointNet 用 Conv1d 而非 Linear</b>：逐点特征提取不需要 reshape，GPU 并行效率更高。</li>
-      <li><b>扩散模型是自研的</b>：条件 DDPM，正弦时间步嵌入 + 1D U-Net 主干，支持 <code>squaredcos_cap_v2</code> 噪声调度与 DDIM 采样。</li>
-      <li><b>训练配方是段内遮中</b>：预测被遮住的中间动作，历史窗口与目标窗口双向条件，不依赖跨 episode 结构。</li>
+      <li><b>点云编码</b>采用共享的 1D 卷积对每个点提取特征，再聚合为整帧表示。</li>
+      <li><b>条件扩散</b>：条件 DDPM，正弦时间步嵌入 + 1D U-Net 主干，支持 <code>squaredcos_cap_v2</code> 噪声调度与 DDIM 采样。</li>
+      <li><b>训练目标</b>是在随机扩散时间步对归一化动作加噪，利用观测条件去噪。默认配置预测原始归一化动作，以均方误差计算损失。</li>
     </ul>
   </div>
 </section>
@@ -105,10 +96,10 @@
   <div class="wrap">
     <h2>实现</h2>
     <h3>几何链路</h3>
-    <p class="sec-sub">点云不是现成的，是从相机画面一步步算出来的。这部分全部自行实现。</p>
+    <p class="sec-sub">从关节角和标定板位姿求出相机外参，再将深度图反投影到机器人基座坐标系。</p>
 
     <h3>3.1 正运动学</h3>
-    <p>按 SO-101 的 URDF 参数实现六自由度正运动学，把关节角换算成末端在基座系下的位姿：</p>
+    <p>按 SO-101 的 URDF 参数，用前五个关节角计算末端位姿。第六维记录夹爪开合。以下为计算片段。</p>
     <pre><code>def forward_kinematics_urdf(joint_rad):
     q = np.array(joint_rad[:5]); T = np.eye(4)
     # 每个关节：origin 变换（URDF 的 xyz/rpy） × 关节自身绕 z 旋转
@@ -124,7 +115,7 @@
     <h3>3.3 点云重建</h3>
     <p>深度图过滤无效值后按针孔模型反投影，再用外参变换到基座系，最后裁剪工作空间并体素下采样到固定点数。</p>
     <figure>
-      <img src="assets/web/pointcloud_hero.webp" alt="相机画面与点云重建对照" width="1600" height="642" loading="lazy" decoding="async">
+      <a class="full-image" href="assets/web/pointcloud_hero.webp" title="查看原图"><img src="assets/web/pointcloud_hero.webp" alt="相机画面与点云重建对照" width="1600" height="642" loading="lazy" decoding="async"></a>
       <figcaption>左：点云来源的原始画面；右：由它反投影得到的点云（已变换到机器人基座坐标系）</figcaption>
     </figure>
   </div>
@@ -154,7 +145,7 @@
   <div class="wrap">
     <h2>演示</h2>
     <h3>真机与仿真</h3>
-    <p class="sec-sub">SO-101 真机执行抓取任务；RoboTwin 仿真验证双臂顺序任务。</p>
+    <p class="sec-sub">第一段记录 SO-101 真机抓取，第二段为 RoboTwin 双臂任务仿真。两段视频展示单次执行过程，无法据此估计闭环成功率。</p>
     <div class="figrow">
       <div class="video-block">
         <video src="assets/real_so101_small.mp4" controls muted playsinline preload="none" poster="assets/web/real_so101_small-poster.webp" width="640" height="480" style="--media-ratio:640 / 480" aria-label="SO-101 真机执行抓取"><a href="assets/real_so101_small.mp4">打开视频：SO-101 真机执行抓取</a></video>
@@ -174,12 +165,13 @@
     <p>独立完成 SO-101 正运动学、AprilTag 手眼标定、图像与点云对齐，以及策略训练和部署。公开结果包括 DP 开环误差、DP3 训练损失以及真机和仿真演示。</p>
   </div>
 </section>
+<div class="wrap"><a class="next" href="p1-rag.html"><span>下一个项目</span>具身智能离线证据检索 →</a></div>
 </main>
 
 <div class="wrap">
   <footer>
-    <span>© 2026 水鹏云</span>
-    <div class="site-footer-links"><a href="home/">个人主页</a><a href="./">作品集</a><a href="https://github.com/shuipy0228-arch">GitHub</a></div>
+    <span>© 2026</span>
+    <div class="site-footer-links"><a href="home/index.html">个人主页</a><a href="index.html">作品集</a><a href="https://github.com/shuipy0228-arch">GitHub</a></div>
   </footer>
 </div>
 

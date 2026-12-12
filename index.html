@@ -1,668 +1,127 @@
-<!DOCTYPE html>
-<html lang="zh-CN" class="no-js">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>水鹏云的作品集 | Embodied AI &amp; Robotics</title>
-<meta name="description" content="长程任务示范拼接、LeRobot 模仿学习、具身智能检索、双臂机器人与 STM32N6 端侧部署。">
-<link rel="canonical" href="https://shuipy0228-arch.github.io/portfolio/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="水鹏云的作品集 | Embodied AI &amp; Robotics">
-<meta property="og:description" content="长程任务示范拼接、LeRobot 模仿学习、具身智能检索、双臂机器人与 STM32N6 端侧部署。">
-<meta property="og:url" content="https://shuipy0228-arch.github.io/portfolio/">
-<meta property="og:image" content="https://shuipy0228-arch.github.io/portfolio/assets/aloha_door_cover.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="site.css">
-
-
-
-<style>
-:root{
-  --bg:var(--site-dark);
-  --bg-elev:#12141a;
-  --bg-card:#15181f;
-  --line:rgba(255,255,255,.08);
-  --line-strong:rgba(255,255,255,.16);
-  --fg:#e8eaed;
-  --fg-dim:#9aa0a8;
-  --fg-faint:#6b7280;
-  --accent:var(--site-accent);
-  --accent-2:#8b9dff;
-  --warn:#e8b86d;
-  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-  --serif:'Noto Serif SC','Source Han Serif SC','Songti SC',SimSun,Georgia,serif;
-  --sans:var(--site-sans);
-  --max:1180px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{
-  background:var(--bg);color:var(--fg);font-family:var(--sans);
-  font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-body::before{
-  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:
-    radial-gradient(900px 500px at 12% -8%,rgba(125,211,192,.09),transparent 60%),
-    radial-gradient(760px 460px at 92% 8%,rgba(139,157,255,.08),transparent 62%);
-}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 32px;position:relative;z-index:1}
-a{color:inherit;text-decoration:none}
-
-/* ---------- nav ---------- */
-nav{
-  position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
-  background:rgba(10,11,13,.78);border-bottom:1px solid var(--line);
-}
-.nav-in{
-  max-width:var(--max);margin:0 auto;padding:0 32px;min-height:var(--site-nav-height);
-  display:flex;align-items:center;justify-content:space-between;
-}
-.nav-brand{display:flex;align-items:center;gap:11px;font-weight:600;letter-spacing:.01em}
-.nav-dot{
-  width:8px;height:8px;border-radius:50%;background:var(--accent);
-  box-shadow:0 0 14px rgba(125,211,192,.75);
-}
-.nav-links{display:flex;gap:28px;font-size:13.5px;color:var(--fg-dim)}
-.nav-links a{transition:color .18s}
-.nav-links a:hover{color:var(--fg)}
-.nav-links .mono{font-family:var(--mono);font-size:12px;color:var(--fg-faint)}
-
-/* ---------- hero ---------- */
-header{padding:104px 0 84px;position:relative}
-.kicker{
-  font-family:var(--mono);font-size:12px;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--accent);margin-bottom:26px;
-  display:flex;align-items:center;gap:12px;
-}
-.kicker::after{content:'';height:1px;flex:0 0 62px;background:linear-gradient(90deg,var(--accent),transparent)}
-h1{
-  font-family:var(--serif);font-size:clamp(38px,5vw,58px);
-  font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:26px;
-}
-h1 .thin{color:var(--fg-dim);font-weight:400}
-.hero-sub{
-  font-size:clamp(16px,1.9vw,19px);color:var(--fg-dim);
-  max-width:660px;line-height:1.85;
-}
-.hero-sub strong{color:var(--fg);font-weight:500}
-.hero-meta{
-  margin-top:44px;display:flex;flex-wrap:wrap;gap:10px;
-}
-.chip{
-  font-size:12.5px;padding:6px 14px;border:1px solid var(--line-strong);
-  border-radius:100px;color:var(--fg-dim);background:rgba(255,255,255,.02);
-}
-.chip.hi{border-color:rgba(232,184,109,.4);color:var(--warn);background:rgba(232,184,109,.06)}
-
-
-/* ---------- hero two-column ---------- */
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}
-.hero-sub-2{font-size:15.5px;color:var(--fg-faint);margin-top:14px}
-.facts{display:flex;flex-direction:column;gap:0}
-.fact{
-  display:flex;justify-content:space-between;gap:20px;align-items:baseline;
-  padding:14px 0;border-bottom:1px solid var(--line);font-size:13.5px;
-}
-.fact:first-child{border-top:1px solid var(--line)}
-.fact dt{color:var(--fg-faint);font-size:12.5px;white-space:nowrap}
-.fact dd{color:var(--fg);font-family:var(--mono);font-size:12.5px;text-align:right}
-.hero-sub strong{color:var(--fg);font-weight:600}
-.hero-facts-title{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--accent);margin-bottom:14px;
-  padding-bottom:10px;border-bottom:1px solid var(--line);
-}
-.hero-facts{border-left:1px solid var(--line);padding-left:34px}
-.hero-facts .fact{padding:10px 0}
-.hero-facts .fact:first-child{border-top:none}
-.hero-facts dd{font-size:12px}
-
-/* ---------- section head ---------- */
-.sec{padding:78px 0;border-top:1px solid var(--line)}
-.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:46px;flex-wrap:wrap}
-.sec-num{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em}
-.sec-title{font-family:var(--serif);font-size:clamp(25px,3.1vw,33px);font-weight:600;letter-spacing:-.01em}
-.sec-note{margin-left:auto;font-size:13px;color:var(--fg-faint);font-family:var(--mono)}
-
-/* ---------- project card ---------- */
-.project{
-  background:linear-gradient(180deg,var(--bg-card),rgba(21,24,31,.55));
-  border:1px solid var(--line);border-radius:18px;
-  margin-bottom:26px;overflow:hidden;
-  transition:border-color .28s,transform .28s;
-}
-.project:hover{border-color:var(--line-strong);transform:translateY(-2px)}
-.p-top{
-  display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;
-}
-.p-main{padding:34px 36px 30px;min-width:0}
-.p-side{
-  border-left:1px solid var(--line);padding:34px 30px;min-width:0;
-  background:rgba(0,0,0,.16);display:flex;flex-direction:column;gap:20px;
-}
-.p-index{
-  font-family:var(--mono);font-size:11.5px;color:var(--fg-faint);
-  letter-spacing:.1em;margin-bottom:12px;display:flex;align-items:center;gap:10px;
-}
-.p-index .badge{
-  font-size:10px;padding:2px 8px;border-radius:4px;letter-spacing:.04em;
-  background:rgba(125,211,192,.1);color:var(--accent);border:1px solid rgba(125,211,192,.22);
-}
-.p-index .badge.gold{background:rgba(232,184,109,.1);color:var(--warn);border-color:rgba(232,184,109,.26)}
-.p-index .badge.mute{background:rgba(255,255,255,.04);color:var(--fg-faint);border-color:var(--line)}
-h3.p-title{
-  font-family:var(--serif);font-size:clamp(21px,2.6vw,26px);
-  font-weight:600;line-height:1.35;margin-bottom:10px;letter-spacing:-.01em;
-}
-.p-sub{color:var(--fg-dim);font-size:14px;margin-bottom:20px;line-height:1.65}
-.p-desc{font-size:14.5px;color:var(--fg-dim);line-height:1.85;margin-bottom:22px;max-width:660px}
-.p-hl{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:4px}
-.p-hl li{
-  font-size:13.5px;color:var(--fg-dim);padding-left:18px;position:relative;line-height:1.7;
-}
-.p-hl li::before{
-  content:'';position:absolute;left:0;top:9px;width:6px;height:1px;
-  background:var(--accent);opacity:.8;
-}
-.p-hl li b{color:var(--fg);font-weight:500}
-
-.metric{border-bottom:1px solid var(--line);padding-bottom:14px}
-.metric:last-child{border-bottom:none;padding-bottom:0}
-.m-label{font-size:11.5px;color:var(--fg-faint);margin-bottom:3px;letter-spacing:.02em}
-.m-value{font-family:var(--mono);font-size:19px;font-weight:500;color:var(--accent);letter-spacing:-.02em}
-.m-note{font-size:11px;color:var(--fg-faint);margin-top:2px}
-
-.p-foot{
-  border-top:1px solid var(--line);padding:16px 36px;
-  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
-  background:rgba(0,0,0,.12);
-}
-.tag{
-  font-family:var(--mono);font-size:11px;color:var(--fg-faint);
-  padding:3px 9px;border:1px solid var(--line);border-radius:5px;
-}
-.p-link{
-  margin-left:auto;font-size:12.5px;color:var(--accent);
-  display:flex;align-items:center;gap:6px;font-family:var(--mono);
-  opacity:.85;transition:opacity .2s,gap .2s;
-}
-.p-link:hover{opacity:1;gap:10px}
-
-/* ---------- media strip ---------- */
-.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
-.shot{
-  border-radius:12px;overflow:hidden;border:1px solid var(--line);
-  background:#000;position:relative;aspect-ratio:16/9;min-width:0;
-}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block;opacity:.94;transition:opacity .3s,transform .5s}
-.shot:hover img{opacity:1;transform:scale(1.03)}
-.shot-cap{
-  position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;
-  font-size:11px;color:#dfe3e8;
-  background:linear-gradient(transparent,rgba(0,0,0,.78));
-  font-family:var(--mono);
-}
-
-
-/* ---------- per-project media ---------- */
-.pmedia{
-  border-top:1px solid var(--line);padding:22px 36px 26px;
-  background:rgba(0,0,0,.09);
-}
-.pmedia-label{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
-  color:var(--fg-faint);text-transform:uppercase;margin-bottom:14px;
-  display:flex;align-items:center;gap:10px;
-}
-.pmedia-label::after{content:'';flex:1;height:1px;background:var(--line)}
-.pmedia-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.pmedia-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.pmedia-grid.one{grid-template-columns:minmax(0,1fr);max-width:640px}
-.clip{
-  border-radius:var(--site-radius);overflow:hidden;border:1px solid var(--line);
-  background:#000;position:relative;aspect-ratio:16/9;min-width:0;
-}
-.clip.vertical{aspect-ratio:9/16;max-height:460px;justify-self:center;width:100%}
-.clip.vertical video,.clip.vertical img{object-fit:contain;background:#0a0b0d}
-.clip img{width:100%;height:100%;object-fit:cover;display:block}
-.clip video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
-.clip-cap{
-  position:absolute;left:0;right:0;bottom:0;padding:26px 12px 9px;
-  font-size:11px;color:#e3e7ec;font-family:var(--mono);
-  background:linear-gradient(transparent,rgba(0,0,0,.86));
-  pointer-events:none;
-  opacity:1;transition:opacity .3s;
-}
-.pmedia-wide{margin-top:14px;border-radius:var(--site-radius);overflow:hidden;border:1px solid var(--line);background:#000}
-.pmedia-wide img{width:100%;display:block}
-.pmedia-wide-cap{
-  padding:9px 14px;font-size:11px;color:var(--fg-faint);font-family:var(--mono);
-  background:rgba(255,255,255,.02);border-top:1px solid var(--line);
-}
-
-/* ---------- skills ---------- */
-.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.skill-card{
-  border:1px solid var(--line);border-radius:14px;padding:24px;
-  background:rgba(255,255,255,.014);
-}
-.skill-card h4{
-  font-size:13px;font-weight:600;margin-bottom:14px;color:var(--fg);
-  letter-spacing:.01em;display:flex;align-items:center;gap:8px;
-}
-.skill-card h4::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent-2)}
-.skill-list{display:flex;flex-wrap:wrap;gap:7px}
-.skill-list span{
-  font-size:11.5px;color:var(--fg-dim);font-family:var(--mono);
-  padding:3px 9px;background:rgba(255,255,255,.03);border-radius:4px;
-}
-
-footer{
-  border-top:1px solid var(--line);padding:38px 0 46px;
-  display:flex;justify-content:space-between;align-items:center;gap:20px;
-  flex-wrap:wrap;font-size:12.5px;color:var(--fg-faint);font-family:var(--mono);
-}
-footer a{color:var(--fg-dim);transition:color .2s}
-footer a:hover{color:var(--accent)}
-
-/* ---------- responsive ---------- */
-@media(max-width:900px){
-  .wrap,.nav-in{padding-left:22px;padding-right:22px}
-  header{padding:72px 0 58px}
-  .sec{padding:58px 0}
-  .p-top{grid-template-columns:minmax(0,1fr)}
-  .p-side{border-left:none;border-top:1px solid var(--line);flex-direction:row;flex-wrap:wrap;gap:28px}
-  .p-side .metric{flex:1 1 40%;border-bottom:none}
-  .p-main{padding:28px 24px 24px}
-  .p-foot{padding:14px 24px}
-  .p-side{padding:26px 24px}
-  .hero-grid{grid-template-columns:minmax(0,1fr);gap:34px}
-  .hero-facts{border-left:none;padding-left:0;padding-top:0;border-top:1px solid var(--line)}
-  .hero-facts .fact:first-child{border-top:none}
-  .fact dd{word-break:break-all}
-  .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pmedia{padding:20px 24px 22px}
-  .pmedia-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pmedia-grid.one{grid-template-columns:minmax(0,1fr)}
-  .clip.vertical{max-height:340px}
-  .nav-links{gap:16px;font-size:12.5px}
-  .nav-links .hide-sm{display:none}
-}
-@media(max-width:560px){
-  .shots{grid-template-columns:minmax(0,1fr)}
-  .pmedia-grid,.pmedia-grid.two{grid-template-columns:minmax(0,1fr)}
-  .clip.vertical{max-height:none}
-  .p-side .metric{flex:1 1 100%}
-  h1{font-size:38px}
-}
-.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
-.js .reveal.on{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){
-  .js .reveal{opacity:1;transform:none;transition:none}
-  html{scroll-behavior:auto}
-}
-.clip:has(video) { aspect-ratio: auto; max-height: none; }
-.clip video { height: auto; aspect-ratio: var(--media-ratio, 16 / 9); object-fit: contain; }
-.clip.vertical video { max-height: 460px; }
-.clip:has(video) .clip-cap { position: static; padding: 7px 12px; background: var(--bg-card); }
-.project { scroll-margin-top: var(--site-nav-height); }
-:root { --fg-faint: #a4afbc; }
-@media (max-width: 420px) {
-  .nav-in { gap: 8px; padding-inline: 14px; }
-  .nav-links { gap: 10px; }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>机器人与具身智能作品集</title>
+  <meta name="description" content="机器人学习、双臂操作和端侧部署的五个项目，包含实机演示、设计取舍与实验记录。">
+  <link rel="canonical" href="https://shuipy0228-arch.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="机器人与具身智能作品集">
+  <meta property="og:description" content="机器人学习、双臂操作和端侧部署的五个项目，包含实机演示、设计取舍与实验记录。">
+  <meta property="og:url" content="https://shuipy0228-arch.github.io/portfolio/">
+  <meta property="og:image" content="https://shuipy0228-arch.github.io/portfolio/assets/aloha_door_cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="site.js" defer></script>
 </head>
-<body>
+<body id="top">
 <a class="site-skip" href="#main">跳到正文</a>
-
-<nav>
-  <div class="nav-in">
-    <div class="nav-brand"><span class="nav-dot"></span>水鹏云</div>
-    <div class="nav-links">
-      <a href="#work">作品</a>
-      <a href="#skills">技术栈</a>
-      <a href="#about">简介</a>
-      <a href="home/">个人主页</a>
-      <a href="mailto:shuipy_uestc@163.com" class="mono hide-sm">邮件</a>
-    </div>
-  </div>
-</nav>
-
-<main id="main">
-<header id="about">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div class="hero-main">
-        <div class="kicker" lang="en">Embodied AI · Robot Learning · VLA</div>
-        <h1>作品集</h1>
-      </div>
-      <aside class="hero-facts" aria-label="研究与项目方向">
-        <div class="hero-facts-title">研究与项目方向</div>
-        <dl>
-          <div class="fact"><dt>机器人学习</dt><dd>示范数据拼接 · DP / DP3</dd></div>
-          <div class="fact"><dt>VLA</dt><dd>π0.5 微调</dd></div>
-          <div class="fact"><dt>部署</dt><dd>ALOHA 实机 · STM32N6</dd></div>
-        </dl>
-      </aside>
-    </div>
-  </div>
+<header class="mast">
+  <nav class="shell" aria-label="主导航">
+    <a class="brand" aria-label="个人主页" href="home/index.html"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 31h17l-2-5H5zM8 26l6-12m0 12 4-10M11 11a4 4 0 1 0 8 0 4 4 0 1 0-8 0Zm6-3 9-4 3 5-10 5m9-4 1 6m-4 6-1-4 5-2 4 3-1 4"/></svg></a>
+    <a href="home/index.html">个人主页</a>
+    <a href="#top" aria-current="page">作品集</a>
+    <a href="https://github.com/shuipy0228-arch">GitHub ↗</a>
+  </nav>
 </header>
-
-<section class="sec" id="work">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-num">01 / WORK</span>
-      <h2 class="sec-title">五个项目</h2>
-      <span class="sec-note">2025.06 — 2026.10</span>
+<main class="shell" id="main">
+  <div class="intro" id="about">
+    <div>
+      <p class="label">SELECTED WORK &nbsp; / &nbsp; 2025 – 2026</p>
+      <h1>作品集</h1>
     </div>
-
-    <!-- 01 -->
-    <article class="project reveal">
-      <div class="p-top">
-        <div class="p-main">
-          <div class="p-index"><span>PROJECT 01</span><span class="badge">具身智能</span><span class="badge mute">科研项目</span></div>
-          <h3 class="p-title">长程任务示范数据拼接</h3>
-          <p class="p-sub">语义锚点双侧裁剪 + 段内遮中过渡生成 + 动作验收与观测补齐 + π0.5 多卡 LoRA 微调</p>
-          <p class="p-desc">
-            长程操作任务的完整人工示范采集成本高，本项目用两条短程技能示范自动拼出可用的长程训练数据。
-            难点不在「接起来」，而在接缝处的动作连续性与观测缺口。
-          </p>
-          <ul class="p-hl">
-            <li><b>语义锚点</b>：以 D_A 最后一次 release、D_B 第一次 grasp 为不可越界的裁剪边界</li>
-            <li><b>过渡生成</b>：段内遮中（in-betweening）训练 1D U-Net，FiLM 调制 + cross-attention 双向条件</li>
-            <li><b>观测补齐</b>：SE(3) 半径内检索真实帧 → 运动感知生成 → 模糊兜底，逐帧三级降级</li>
-            <li><b>门组预注册</b>：接缝速度/加速度/终点/时长全部先定阈值后看结果，测量缺失即 fail-closed</li>
-            <li><b>多卡微调</b>：基于 OpenPI 以 4 卡 FSDP 分片训练对 π0.5 做 LoRA 微调（VLM 主干与动作专家双适配）</li>
-          </ul>
-        </div>
-        <aside class="p-side">
-          <div class="metric"><div class="m-label">官方数据两段式筛取</div><div class="m-value">244</div><div class="m-note">从 2500 条中，94,390 帧</div></div>
-          <div class="metric"><div class="m-label">拼接组帧数</div><div class="m-value">92,502</div><div class="m-note">对照 dfull 94,390</div></div>
-          <div class="metric"><div class="m-label">接缝幅度</div><div class="m-value">1.32 rad</div><div class="m-note">交叉配对；同源 0.0096</div></div>
-          <div class="metric"><div class="m-label">契约测试</div><div class="m-value">49 / 49</div><div class="m-note">全部通过</div></div>
-        </aside>
+    <div class="filters" role="group" aria-label="按方向筛选" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">全部 <span>05</span></button>
+      <button type="button" data-filter="learning" aria-pressed="false">机器人学习</button>
+      <button type="button" data-filter="hardware" aria-pressed="false">硬件系统</button>
+      <button type="button" data-filter="retrieval" aria-pressed="false">知识检索</button>
+    </div>
+  </div>
+  <section id="work" aria-label="项目列表">
+    <div class="sr" role="status"></div>
+    <article id="p2-stitch" data-group="learning">
+      <div class="photo">
+        <img src="assets/web/aloha_door_cover.webp" alt="ALOHA 双臂开合柜门" decoding="async">
+        <a class="play" href="assets/aloha_door_once.mp4" data-demo="ALOHA 双臂开合柜门" aria-label="播放视频，ALOHA 双臂开合柜门"><span class="triangle"></span>ALOHA 实机</a>
       </div>
-      <div class="p-foot">
-        <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">OpenPI / JAX</span>
-        <span class="tag">π0.5 LoRA</span><span class="tag">ALOHA</span><span class="tag">RoboTwin</span>
-        <a class="p-link site-button" href="p2-stitch.html">查看详情 →</a>
-      </div>
-      <div class="pmedia">
-        <div class="pmedia-label">DEMO · ALOHA 开合门单次行程</div>
-        <div class="pmedia-grid two">
-          <div class="clip">
-            <video src="assets/aloha_door_once.mp4" controls muted playsinline preload="none" poster="assets/web/aloha_door_once-poster.webp" width="640" height="360" style="--media-ratio:640 / 360" aria-label="ALOHA 实机开门到关门"><a href="assets/aloha_door_once.mp4">打开视频：ALOHA 实机开门到关门</a></video>
-
-            <div class="clip-cap">开门 → 关门 · 完整一次</div>
-          </div>
-          <div class="clip">
-            <video src="assets/aloha_stitch_once.mp4" controls muted playsinline preload="none" poster="assets/web/aloha_stitch_once-poster.webp" width="640" height="360" style="--media-ratio:640 / 360" aria-label="ALOHA 开合门拼接序列"><a href="assets/aloha_stitch_once.mp4">打开视频：ALOHA 开合门拼接序列</a></video>
-
-            <div class="clip-cap">拼接序列 · 完整一次</div>
-          </div>
-        </div>
-      </div>
-    </article>    <!-- 02 -->
-    <article class="project reveal">
-      <div class="p-top">
-        <div class="p-main">
-          <div class="p-index"><span>PROJECT 02</span><span class="badge">模仿学习</span><span class="badge mute">个人项目</span></div>
-          <h3 class="p-title">基于 LeRobot 的模仿学习策略：DP 与 DP3</h3>
-          <p class="p-sub">同一批示范上的图像策略和点云策略</p>
-          <p class="p-desc">
-            在 SO-101 机械臂上实践两条模仿学习路线：DP（视觉-only）与 DP3（点云）。
-            两条路线对齐观测与动作时域设置，分别记录开环误差和训练损失。
-            从运动学建模到手眼标定、数据采集、训练部署，整条链路自行实现。
-          </p>
-          <ul class="p-hl">
-            <li><b>运动学</b>：按 SO-101 的 URDF 参数推导六自由度正运动学，由关节角求末端位姿</li>
-            <li><b>手眼标定</b>：AprilTag 眼在手外标定，自行求解基座到相机的外参</li>
-            <li><b>数据</b>：深度图反投影到基座系生成逐帧点云，53 条示范 / 16,977 帧与视频帧一一对应</li>
-            <li><b>DP</b>：ResNet18 + 1D U-Net 条件扩散，输入单目图像与 6 维关节状态</li>
-            <li><b>DP3</b>：PointNet 用 Conv1d 逐点编码，与 ResNet 双流融合后注入条件 DDPM</li>
-          </ul>
-        </div>
-        <aside class="p-side">
-          <div class="metric"><div class="m-label">DP 开环平均归一化误差</div><div class="m-value">0.0252</div><div class="m-note">10 条轨迹 / 250 帧</div></div>
-          <div class="metric"><div class="m-label">DP3 最低训练损失</div><div class="m-value">0.002695</div><div class="m-note">20,000 步</div></div>
-          <div class="metric"><div class="m-label">数据规模</div><div class="m-value">16,977</div><div class="m-note">帧 / 53 episodes</div></div>
-          <div class="metric"><div class="m-label">点云帧数</div><div class="m-value">16,977</div><div class="m-note">与视频帧一一对应</div></div>
-        </aside>
-      </div>
-      <div class="p-foot">
-        <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">LeRobot</span>
-        <span class="tag">PointNet</span><span class="tag">DDPM</span><span class="tag">Open3D</span>
-        <a class="p-link site-button" href="p5-lerobot.html">查看详情 →</a>
-      </div>
-      <div class="pmedia">
-        <div class="pmedia-label">DEMO · 策略运行与点云</div>
-        <div class="pmedia-grid two">
-          <div class="clip">
-            <video src="assets/real_so101_small.mp4" controls muted playsinline preload="none" poster="assets/web/real_so101_small-poster.webp" width="640" height="480" style="--media-ratio:640 / 480" aria-label="SO-101 真机执行抓取"><a href="assets/real_so101_small.mp4">打开视频：SO-101 真机执行抓取</a></video>
-
-            <div class="clip-cap">SO-101 真机 · 策略执行</div>
-          </div>
-          <div class="clip">
-            <video src="assets/robotwin_dual.mp4" controls muted playsinline preload="none" poster="assets/web/robotwin_dual-poster.webp" width="512" height="208" style="--media-ratio:512 / 208" aria-label="RoboTwin 双臂任务仿真"><a href="assets/robotwin_dual.mp4">打开视频：RoboTwin 双臂任务仿真</a></video>
-
-            <div class="clip-cap">RoboTwin 仿真 · 双臂任务</div>
-          </div>
-        </div>
-        <div class="pmedia-wide">
-          <img src="assets/web/pointcloud_hero.webp" alt="相机视角与点云重建对照" width="1600" height="642" loading="lazy" decoding="async">
-          <div class="pmedia-wide-cap">从单目画面反投影出的彩色点云 · 已变换到机器人基座坐标系</div>
-        </div>
-      </div>
-    </article>    <!-- 03 -->
-    <article class="project reveal">
-      <div class="p-top">
-        <div class="p-main">
-          <div class="p-index"><span>PROJECT 03</span><span class="badge">RAG</span><span class="badge mute">个人项目</span></div>
-          <h3 class="p-title">具身智能领域离线证据检索系统</h3>
-          <p class="p-sub">BM25 + 稠密向量 + 知识图谱三路召回，RRF 融合与证据充分性门控</p>
-          <p class="p-desc">
-            面向具身智能领域的证据检索：在完全离线、不依赖真机与外部 API 的条件下，
-            对论文、机器人手册、实验记录做可溯源检索作答。核心是让「召回」和「不编造」两件事同时可测量。
-          </p>
-          <ul class="p-hl">
-            <li><b>三路召回</b>：jieba + 标准 BM25、bge-m3 稠密向量（FAISS）、LLM 抽取三元组构建的知识图谱</li>
-            <li><b>加法式路由</b>：基础两路常开，命中英文大写词或重复中文专名时再叠加图谱路，规则可单测</li>
-            <li><b>门控拒答</b>：LLM 判证据是否充分，不足直接拒答，无答案题正确拒答率 87.5%</li>
-            <li><b>评测流水线</b>：QA 合成 → LLM-judge 核验 → 分层划分，Recall / nDCG / MRR 全量可复算</li>
-          </ul>
-        </div>
-        <aside class="p-side">
-          <div class="metric"><div class="m-label">Recall@5（微调后）</div><div class="m-value">0.668</div><div class="m-note">基线 0.206</div></div>
-          <div class="metric"><div class="m-label">nDCG@10</div><div class="m-value">0.563</div><div class="m-note">基线 0.184</div></div>
-          <div class="metric"><div class="m-label">检索 P95 延迟</div><div class="m-value">19 ms</div><div class="m-note">向量微调后；v0 为 876 ms</div></div>
-          <div class="metric"><div class="m-label">无答案题拒答率</div><div class="m-value">87.5%</div><div class="m-note">门控前 0%</div></div>
-        </aside>
-      </div>
-      <div class="p-foot">
-        <span class="tag">Python</span><span class="tag">BM25</span><span class="tag">bge-m3</span>
-        <span class="tag">FAISS</span><span class="tag">RRF</span><span class="tag">Qwen2.5 LoRA</span><span class="tag">FastAPI</span>
-        <a class="p-link site-button" href="p1-rag.html">查看详情 →</a>
-      </div>
-      <div class="pmedia">
-        <div class="pmedia-label">RESULT · 六套方案对比</div>
-        <div class="pmedia-wide">
-          <img src="assets/web/rag-systems.webp" alt="六套检索方案指标对比" width="1870" height="918" loading="lazy" decoding="async">
-          <div class="pmedia-wide-cap">1117 题核验集：两路 RRF 相比 v0 把 Recall@5 从 0.206 提到 0.502</div>
-        </div>
-      </div>
-    </article>    <!-- 04 -->
-    <article class="project reveal">
-      <div class="p-top">
-        <div class="p-main">
-          <div class="p-index"><span>PROJECT 04</span><span class="badge gold">全国一等奖</span><span class="badge mute">源码不公开</span></div>
-          <h3 class="p-title">双臂二指解魔方机器人</h3>
-          <p class="p-sub">四路相机识别六面，Kociemba 求解与双臂执行</p>
-          <p class="p-desc">
-            面向魔方自动复原，需要同时解决「六面视觉感知」与「双臂机械动作解算」的协同。
-            负责上位机全链路：视觉识别、求解调度、机械动作寻优、串口通信与整机联调。
-          </p>
-          <ul class="p-hl">
-            <li><b>视觉</b>：四路相机采集和颜色识别</li>
-            <li><b>求解与执行</b>：根据实测动作耗时选择执行序列，完成整机联调</li>
-          </ul>
-        </div>
-        <aside class="p-side">
-          <div class="metric"><div class="m-label">竞赛成绩</div><div class="m-value">全国一等奖</div><div class="m-note">中国高校智能机器人创意大赛</div></div>
-          <div class="metric"><div class="m-label">闭环</div><div class="m-value">可连续复原</div><div class="m-note">采集→识别→求解→执行</div></div>
-        </aside>
-      </div>
-      <div class="p-foot">
-        <span class="tag">C#</span><span class="tag">WinForms</span><span class="tag">OpenCvSharp</span>
-        <span class="tag">DirectShow</span><span class="tag">Kociemba</span>
-        <a class="p-link site-button" href="p3-cube.html">查看详情 →</a>
-      </div>
-      <div class="pmedia">
-        <div class="pmedia-label">DEMO · 真机复原</div>
-        <div class="pmedia-grid two">
-          <div class="clip vertical">
-            <video src="assets/cube_demo.mp4" controls muted playsinline preload="none" poster="assets/web/cube_demo-poster.webp" width="540" height="960" style="--media-ratio:540 / 960" aria-label="双臂魔方机器人实机复原"><a href="assets/cube_demo.mp4">打开视频：双臂魔方机器人实机复原</a></video>
-
-            <div class="clip-cap">双臂夹持 · 逐层转动复原</div>
-          </div>
-          <div class="clip vertical">
-            <img src="assets/web/cube_frame_060.webp" alt="双臂二指夹持机构与魔方" width="720" height="1280" loading="lazy" decoding="async">
-            <div class="clip-cap">双臂二指夹持机构 · 魔方就位</div>
-          </div>
-        </div>
-      </div>
-    </article>    <!-- 05 -->
-    <article class="project reveal">
-      <div class="p-top">
-        <div class="p-main">
-          <div class="p-index"><span>PROJECT 05</span><span class="badge">边缘部署</span><span class="badge mute">大创</span></div>
-          <h3 class="p-title">面向银发经济的端侧动作识别与跌倒预警</h3>
-          <p class="p-sub">YOLO11n-Pose + 1D-CNN 在单颗 STM32N6 上的 NPU/CPU 级联</p>
-          <p class="p-desc">
-            居家养老跌倒预警中，穿戴设备依从性差、云端方案有隐私与带宽风险。
-            本项目把姿态估计与时序动作分类全部放在端侧，原始图像不出设备。
-          </p>
-          <ul class="p-hl">
-            <li><b>两级级联</b>：YOLO11n-Pose 提 17 个 COCO 关键点，1D-CNN 对 11 帧序列分类 6 类动作</li>
-            <li><b>体型归一</b>：以左右肩-胯距离均值为基准做分段归一化，消除个体体型与拍摄距离差异</li>
-            <li><b>压缩</b>：int8 量化 + 幅度剪枝 / 结构化通道剪枝，权重较 float 降 74.1%</li>
-            <li><b>异构</b>：姿态模型走 NPU、分类模型走 CPU，同循环内串行级联，互不阻塞</li>
-          </ul>
-        </div>
-        <aside class="p-side">
-          <div class="metric"><div class="m-label">板端识别准确率</div><div class="m-value">90.4%</div><div class="m-note">板端报告值；样本口径未披露</div></div>
-          <div class="metric"><div class="m-label">推理时间 / 帧率</div><div class="m-value">36 ms</div><div class="m-note">16 FPS</div></div>
-          <div class="metric"><div class="m-label">部署模型</div><div class="m-value">1×11×34</div><div class="m-note">int8 → 6 类</div></div>
-          <div class="metric"><div class="m-label">MACC / 权重</div><div class="m-value">69.7k</div><div class="m-note">12,184 B</div></div>
-        </aside>
-      </div>
-      <div class="p-foot">
-        <span class="tag">Python</span><span class="tag">YOLO11n-Pose</span><span class="tag">1D-CNN</span>
-        <span class="tag">TFLite</span><span class="tag">STM32N6</span><span class="tag">STEdge AI</span>
-        <a class="p-link site-button" href="p4-edge.html">查看详情 →</a>
-      </div>
-      <div class="pmedia">
-        <div class="pmedia-label">DEMO · 板端实机运行</div>
-        <div class="pmedia-grid two">
-          <div class="clip vertical">
-            <video src="assets/stm32_demo.mp4" controls muted playsinline preload="none" poster="assets/web/stm32_demo-poster.webp" width="540" height="960" style="--media-ratio:540 / 960" aria-label="STM32N6 板端动作识别演示"><a href="assets/stm32_demo.mp4">打开视频：STM32N6 板端动作识别演示</a></video>
-
-            <div class="clip-cap">STM32N6570-DK · 实时骨骼与分类</div>
-          </div>
-          <div class="clip vertical">
-            <img src="assets/web/stm32_5actions.webp" alt="六类动作模型的五类板端识别示例" style="object-fit:contain;background:#0b0c0e;padding:6px" width="1000" height="1034" loading="lazy" decoding="async">
-            <div class="clip-cap">六类模型 · 图示其中五类</div>
-          </div>
-        </div>
+      <div class="details">
+        <p class="type"><span>01</span> 示范数据</p>
+        <h2><a href="p2-stitch.html">长程任务示范拼接<span aria-hidden="true">↗</span></a></h2>
+        <p class="summary">拼接短程示范，补齐动作与观测，用拼接组与完整示范组分别微调 π0.5。</p>
+        <div class="result"><strong>244 条两段式示范</strong><span>RoboTwin · OpenPI</span></div>
       </div>
     </article>
-  </div>
-</section>
-
-<section class="sec" id="skills">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-num">02 / STACK</span>
-      <h2 class="sec-title">技术栈</h2>
-      <span class="sec-note">按方向</span>
-    </div>
-    <div class="skill-grid">
-      <div class="skill-card reveal">
-        <h4>检索与 LLM 应用</h4>
-        <div class="skill-list">
-          <span>BM25</span><span>jieba</span><span>bge-m3</span><span>FAISS</span>
-          <span>知识图谱</span><span>RRF</span><span>Self-RAG 门控</span>
-          <span>Qwen2.5 LoRA</span><span>DPO</span><span>FastAPI</span>
-        </div>
+    <article id="p5-lerobot" data-group="learning">
+      <div class="photo">
+        <img src="assets/web/real_so101_small-poster.webp" alt="SO-101 机械臂执行抓取" decoding="async">
+        <a class="play" href="assets/real_so101_small.mp4" data-demo="SO-101 机械臂执行抓取" aria-label="播放视频，SO-101 机械臂执行抓取"><span class="triangle"></span>SO-101 实机</a>
       </div>
-      <div class="skill-card reveal">
-        <h4>仿真、机器人与策略</h4>
-        <div class="skill-list">
-          <span>仿真 · RoboTwin</span><span>硬件 · ALOHA / SO-101</span><span>VLA · π0.5</span><span>LeRobot</span>
-          <span>14D 动作空间</span><span>过渡生成</span><span>观测补齐</span>
-          <span>Diffusion Policy</span><span>DP3</span>
-        </div>
+      <div class="details">
+        <p class="type"><span>02</span> 模仿学习</p>
+        <h2><a href="p5-lerobot.html">图像与点云模仿学习<span aria-hidden="true">↗</span></a></h2>
+        <p class="summary">对齐图像、点云与动作，在同一批示范上训练 DP 和 DP3。</p>
+        <div class="result"><strong>16,977 帧对齐数据</strong><span>LeRobot · PyTorch</span></div>
       </div>
-      <div class="skill-card reveal">
-        <h4>视觉与机器人</h4>
-        <div class="skill-list">
-          <span>OpenCV</span><span>轮廓分析</span><span>透视校正</span>
-          <span>K-Means</span><span>Kociemba</span><span>双臂动作规划</span>
-          <span>手眼标定</span><span>PointNet</span><span>Open3D</span>
-        </div>
+    </article>
+    <article id="p1-rag" data-group="retrieval">
+      <div class="photo">
+        <img src="assets/recall.svg" alt="领域微调后 Recall@5 从基线 0.206 提升至 0.668" loading="lazy">
+
       </div>
-      <div class="skill-card reveal">
-        <h4>边缘部署</h4>
-        <div class="skill-list">
-          <span>STM32N6570-DK</span><span>STEdge AI</span><span>TFLite int8</span>
-          <span>模型剪枝</span><span>NPU/CPU 异构</span><span>RealSense</span>
-        </div>
+      <div class="details">
+        <p class="type"><span>03</span> 知识检索</p>
+        <h2><a href="p1-rag.html">具身智能离线检索<span aria-hidden="true">↗</span></a></h2>
+        <p class="summary">融合关键词与向量检索，为回答附上原文依据。</p>
+        <div class="result"><strong>1,117 题核验集</strong><span>FAISS · BM25</span></div>
       </div>
-    </div>
-  </div>
-</section>
-
-
-
+    </article>
+    <article id="p3-cube" data-group="hardware">
+      <div class="photo">
+        <img src="assets/web/cube-step3.webp" alt="双臂夹持魔方并执行复原" loading="lazy">
+        <a class="play" href="assets/cube_demo.mp4" data-demo="双臂夹持魔方并执行复原" aria-label="播放视频，双臂夹持魔方并执行复原"><span class="triangle"></span>魔方复原</a>
+      </div>
+      <div class="details">
+        <p class="type"><span>04</span> 运动规划</p>
+        <h2><a href="p3-cube.html">双臂解魔方机器人<span aria-hidden="true">↗</span></a></h2>
+        <p class="summary">开发视觉识别与双臂调度系统，按实测耗时选择复原方案。</p>
+        <div class="result"><strong>全国一等奖</strong><span>C# · OpenCvSharp</span></div>
+      </div>
+    </article>
+    <article id="p4-edge" data-group="hardware">
+      <div class="photo">
+        <img src="assets/web/stm32_demo-poster.webp" alt="STM32N6 开发板显示骨骼关键点" loading="lazy">
+        <a class="play" href="assets/stm32_demo.mp4" data-demo="STM32N6 开发板显示骨骼关键点" aria-label="播放视频，STM32N6 开发板显示骨骼关键点"><span class="triangle"></span>板端识别</a>
+      </div>
+      <div class="details">
+        <p class="type"><span>05</span> 端侧推理</p>
+        <h2><a href="p4-edge.html">STM32N6 动作识别<span aria-hidden="true">↗</span></a></h2>
+        <p class="summary">NPU 提取人体关键点，CPU 识别跌倒等六类动作。</p>
+        <div class="result"><strong>16 FPS 板端运行</strong><span>TFLite · int8</span></div>
+      </div>
+    </article>
+  </section>
+  <section id="skills">
+    <h2>技术栈</h2>
+    <dl>
+      <div><dt>策略与训练</dt><dd>Python · PyTorch · JAX · OpenPI · LeRobot</dd></div>
+      <div><dt>感知与控制</dt><dd>OpenCV · Open3D · AprilTag · C# · STM32N6</dd></div>
+      <div><dt>检索与服务</dt><dd>BM25 · bge-m3 · FAISS · FastAPI</dd></div>
+    </dl>
+  </section>
 </main>
-
-<div class="wrap">
-  <footer>
-    <span>© 2026 水鹏云 · 作品集</span>
-    <div class="site-footer-links"><a href="home/">个人主页</a><a href="./">作品集</a><a href="https://github.com/shuipy0228-arch">GitHub</a></div>
-  </footer>
-</div>
-
-<script>
-const demoVideos = [...document.querySelectorAll('video')];
-for (const video of demoVideos) {
-  video.addEventListener('play', () => {
-    for (const other of demoVideos) {
-      if (other !== video) other.pause();
-    }
-  });
-}
-
-document.documentElement.classList.remove('no-js');
-document.documentElement.classList.add('js');
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('on');
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
-} else {
-  document.querySelectorAll('.reveal').forEach((element) => element.classList.add('on'));
-}
-</script>
+<footer id="contact" class="shell">
+  <span>© 2026</span>
+  <a href="https://github.com/shuipy0228-arch">GitHub ↗</a>
+  <a href="#top">回到顶部 ↑</a>
+</footer>
+<dialog aria-labelledby="video-title">
+  <div class="player-head"><h2 id="video-title"></h2><button type="button" aria-label="关闭视频" autofocus>×</button></div>
+  <video controls playsinline muted></video>
+  <p class="player-message" role="status"></p>
+  <a class="original" href="#">打开原视频 ↗</a>
+</dialog>
 </body>
 </html>

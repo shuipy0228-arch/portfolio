@@ -1,12 +1,12 @@
 :root {
   --site-accent: #83decb;
   --site-ink: #13283d;
-  --site-dark: #0c1521;
+  --site-dark: #0d1116;
   --site-nav-height: 64px;
   --site-radius: 12px;
   --site-shadow: 0 8px 22px rgba(4, 19, 35, .08);
-  --site-sans: Inter, system-ui, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --site-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --site-sans: "Segoe UI", system-ui, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --site-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
 }
 
 html { scroll-padding-top: calc(var(--site-nav-height) + 14px); }
@@ -23,17 +23,6 @@ html { scroll-padding-top: calc(var(--site-nav-height) + 14px); }
 }
 .site-skip:focus { transform: none; }
 :focus-visible { outline: 2px solid var(--site-accent); outline-offset: 4px; }
-.site-button {
-  display: inline-flex;
-  align-items: center;
-  gap: .4em;
-  border: 1px solid currentColor;
-  border-radius: calc(var(--site-radius) - 4px);
-  padding: 6px 12px;
-  text-decoration: none;
-  line-height: 1.5;
-}
-.site-button:hover { text-decoration: underline; text-underline-offset: .2em; }
 .site-footer-links { display: flex; flex-wrap: wrap; gap: 10px 20px; }
 .site-footer-links a:hover { text-decoration: underline; text-underline-offset: .2em; }
 
@@ -41,3 +30,47 @@ html { scroll-padding-top: calc(var(--site-nav-height) + 14px); }
   html:focus-within { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; background:var(--paper); color:var(--text); font:16px/1.7 var(--site-sans); -webkit-font-smoothing:antialiased }
+html { scroll-behavior:smooth }
+a { color:inherit; text-decoration:none }
+button { cursor:pointer; color:inherit; font:inherit; border:none; background:none; padding:0 }
+h1,h2,h3,p,figure,dl,dd { margin:0 }
+img,video { display:block; max-width:100% }
+.shell { width:min(1160px,90%); margin-inline:auto }
+.mast { position:sticky; top:0; background:var(--paper); border-bottom:1px solid var(--rule); z-index:10 }
+.mast nav,.brand,footer.shell,.label,.play,.player-head { display:flex; align-items:center }
+.mast nav { min-height:72px; gap:34px; font-size:14px; color:var(--secondary) }
+.brand { margin-right:auto; font-weight:700; font-size:19px; color:var(--text); gap:11px }
+.brand svg { color:var(--tone) }
+.mast nav>a { position:relative; padding-block:10px }
+.mast [aria-current],.mast a:hover, .shell a:hover:not(.play,.primary),button:hover { color:var(--tone) }
+.mast [aria-current]::after { content:''; position:absolute; inset:auto 0 0; height:2px; background:currentColor }
+.label { color:var(--tone); font:600 12px/1.5 var(--site-mono); letter-spacing:.09em; gap:12px }
+.label::before { content:""; width:26px; height:2px; background:currentColor }
+footer.shell { flex-wrap:wrap; gap:10px 28px; border-top:1px solid var(--rule); padding:28px 0 38px; font-size:14px; color:var(--secondary) }
+footer.shell span { margin-right:auto }
+.play { position:relative; z-index:2; color:white; border-radius:32px; gap:9px; background:#0d141cdb; border:1px solid #ffffff50; padding:9px 16px; font-size:13px; line-height:1.5; width:fit-content; transition:background .18s }
+.play:hover { background:#085e57 }
+.triangle { border:5px solid transparent; border-left:8px solid currentColor; border-right:0 }
+dialog { color-scheme:dark; width:min(900px,94vw); padding:0; border:1px solid #46555d; background:#10171e; color:white; border-radius:12px }
+dialog::backdrop { background:#030910cf; backdrop-filter:blur(5px) }
+body:has(dialog[open]) { overflow:hidden }
+.player-head { padding:8px 16px; justify-content:space-between; gap:16px }
+.player-head h2 { font-size:16px }
+.player-head button { font-size:26px; width:44px; flex:none; height:44px }
+dialog video { width:100%; max-height:65dvh; background:black }
+.player-message:not(:empty) { padding:12px 16px 0; font-size:14px }
+.original { display:inline-block; font-size:14px; padding:12px 16px; color:var(--site-accent) }
+@media(max-width:720px) {
+  .mast nav { gap:18px; min-height:62px; font-size:13px }
+  .brand { font-size:16px; gap:6px }
+  .brand svg { width:26px }
+  footer.shell { font-size:13px; gap:12px 20px }
+  footer.shell span { flex-basis:100% }
+}
+@media(max-width:530px) { .github { display:none } }
+@media(max-width:360px) { .mast nav { gap:12px } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
