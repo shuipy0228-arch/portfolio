@@ -35,6 +35,7 @@
     <h1>SO-101 上的图像与点云模仿学习</h1>
     <p class="lede">我在同一批机械臂示范上训练 DP 和 DP3。为了让点云与控制指令对应，我完成了手眼标定、深度反投影，以及图像、点云与动作的逐帧对齐。</p>
     <div class="hero-meta">
+      <a class="pill" href="https://github.com/shuipy0228-arch/lerobot-manipulation">公开代码 ↗</a>
       <a class="pill hi" href="#demo">观看演示 ↓</a>
       <a class="pill" href="#results">实验与结果 ↓</a>
     </div>
@@ -44,11 +45,12 @@
       <div class="metric"><div class="k">DP 开环归一化误差</div><div class="v">0.0252</div><div class="n">10 条轨迹，共 250 帧</div></div>
       <div class="metric"><div class="k">DP3 最低训练损失</div><div class="v">0.002695</div><div class="n">训练 20,000 步</div></div>
     </div>
+    <p class="release">公开版包含手眼标定、点云处理与 DP3 策略，提供合成数据示例。完整项目的实验指标见下文。</p>
   </div>
 </header>
 
 <nav class="project-nav wrap" aria-label="项目章节">
-  <a href="#motivation">问题</a><a href="#approach">技术路线</a><a href="#implementation">实现</a><a href="#results">实验与结果</a><a href="#demo">演示</a><a href="#contribution">个人贡献</a>
+  <a href="#motivation">问题</a><a href="#approach">技术路线</a><a href="#implementation">工程实践</a><a href="#results">实验与结果</a><a href="#demo">演示</a><a href="#contribution">个人贡献</a>
 </nav>
 
 <section id="motivation">
@@ -61,59 +63,18 @@
 <section id="approach">
   <div class="wrap">
     <h2>技术路线</h2>
-    <h3>两条路线</h3>
-    <p class="sec-sub">
-      两条路线使用同一批示范，并对齐观测步数、动作视界、执行步数与扩散步数。本文给出 DP 的开环评测和 DP3 的训练损失，两项数值来自不同阶段，不能用来比较策略表现。
-    </p>
-    <div class="cards">
-      <div class="card">
-        <h4>DP · 图像</h4>
-        <p>ResNet18 编码单目彩色图，与 6 维关节状态拼接后送入 1D U-Net 条件扩散。训练 20,000 步，开环误差 0.0252。</p>
-      </div>
-      <div class="card">
-        <h4>DP3 · 点云</h4>
-        <p>每帧额外接入 2,048 个三维点，PointNet 逐点编码后与图像特征融合，再把条件注入 DDPM。训练 20,000 步，最低训练损失 0.002695。</p>
-      </div>
-    </div>
-    <p>
-      图像策略只需要彩色图像和关节状态。点云策略显式输入几何信息，代价是额外的深度采集、外参标定和时间同步。
-    </p>
-    <h3>DP3 结构</h3>
-    <p class="sec-sub">点云、图像、状态三路编码，融合后驱动条件扩散生成动作序列。</p>
+    <p>图像策略 DP 接收彩色图像和关节状态。DP3 额外编码每帧 2,048 个点，把空间信息作为扩散模型的输入。DP 的开环误差与 DP3 的训练损失衡量不同目标，不能用来比较两条路线的表现。</p>
     <figure>
       <a class="full-image" href="assets/web/dp3arch.webp" title="查看原图"><img src="assets/web/dp3arch.webp" alt="DP3 网络结构" width="2108" height="1189" loading="lazy" decoding="async"></a>
       <figcaption>默认编码器将点云、图像和状态分别编码为 128、128 和 64 维特征，拼接后再通过融合层映射到条件向量。</figcaption>
     </figure>
-    <ul class="pts">
-      <li><b>点云编码</b>采用共享的 1D 卷积对每个点提取特征，再聚合为整帧表示。</li>
-      <li><b>条件扩散</b>：条件 DDPM，正弦时间步嵌入 + 1D U-Net 主干，支持 <code>squaredcos_cap_v2</code> 噪声调度与 DDIM 采样。</li>
-      <li><b>训练目标</b>是在随机扩散时间步对归一化动作加噪，利用观测条件去噪。默认配置预测原始归一化动作，以均方误差计算损失。</li>
-    </ul>
   </div>
 </section>
 
 <section id="implementation">
   <div class="wrap">
-    <h2>实现</h2>
-    <h3>几何链路</h3>
-    <p class="sec-sub">从关节角和标定板位姿求出相机外参，再将深度图反投影到机器人基座坐标系。</p>
-
-    <h3>3.1 正运动学</h3>
-    <p>按 SO-101 的 URDF 参数，用前五个关节角计算末端位姿。第六维记录夹爪开合。以下为计算片段。</p>
-    <pre><code>def forward_kinematics_urdf(joint_rad):
-    q = np.array(joint_rad[:5]); T = np.eye(4)
-    # 每个关节：origin 变换（URDF 的 xyz/rpy） × 关节自身绕 z 旋转
-    T = T @ joint_transform([0.0388353, 0.0, 0.0624], [np.pi, 0.0, -np.pi], q[0])
-    T = T @ joint_transform([-0.11257, -0.028, 0.0],  [0.0, 0.0, np.pi/2], q[2])
-    ...
-    return T</code></pre>
-    <p>变换顺序为 <code>T_origin @ T_joint</code>，与 URDF 父子链定义一致；另有一份 MDH 参数版本做交叉验证。</p>
-
-    <h3>3.2 手眼标定</h3>
-    <p>眼在手外（eye-to-hand）标定，五个步骤自行完成：采集关节姿态与画面 → AprilTag36h11 角点检测 → 标定矩阵一致性检查 → 位姿与图像时间对齐 → 求解基座到相机外参 <code>T_base_cam</code>。</p>
-
-    <h3>3.3 点云重建</h3>
-    <p>深度图过滤无效值后按针孔模型反投影，再用外参变换到基座系，最后裁剪工作空间并体素下采样到固定点数。</p>
+    <h2>手眼标定与点云重建</h2>
+    <p>我用 AprilTag 估计相机外参，把深度图反投影到机械臂基座坐标系。随后按示范和帧序号对齐图像、点云与关节动作。</p>
     <figure>
       <a class="full-image" href="assets/web/pointcloud_hero.webp" title="查看原图"><img src="assets/web/pointcloud_hero.webp" alt="相机画面与点云重建对照" width="1600" height="642" loading="lazy" decoding="async"></a>
       <figcaption>左：点云来源的原始画面；右：由它反投影得到的点云（已变换到机器人基座坐标系）</figcaption>

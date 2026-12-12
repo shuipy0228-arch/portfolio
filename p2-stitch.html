@@ -48,7 +48,7 @@
 </header>
 
 <nav class="project-nav wrap" aria-label="项目章节">
-  <a href="#motivation">问题</a><a href="#approach">技术路线</a><a href="#implementation">实现</a><a href="#results">实验与结果</a><a href="#demo">演示</a><a href="#contribution">个人贡献</a>
+  <a href="#motivation">问题</a><a href="#approach">技术路线</a><a href="#implementation">工程实践</a><a href="#results">实验与结果</a><a href="#demo">演示</a><a href="#contribution">个人贡献</a>
 </nav>
 
 <section id="motivation">
@@ -62,64 +62,19 @@
 <section id="approach">
   <div class="wrap">
     <h2>技术路线</h2>
-    <h3>裁剪与拼接</h3>
-    <p class="sec-sub">语义锚点决定了哪一段能裁、哪一段不能碰。</p>
+    <p>我以释放和抓取事件限定裁剪范围，在两个短动作之间生成过渡动作，同步补齐相机观测。拼接后检查接缝处的速度、加速度和终点位置。</p>
     <figure>
       <a class="full-image" href="assets/web/stitch-crop.webp" title="查看原图"><img src="assets/web/stitch-crop.webp" alt="语义锚点裁剪与拼接示意" width="2125" height="968" loading="lazy" decoding="async"></a>
       <figcaption>D_A 以最后一次 release 为界、D_B 以第一次 grasp 为界；中间由生成器补出 14D 过渡动作</figcaption>
     </figure>
-    <ul class="pts">
-      <li><b>锚点不可越过</b>：release 之后的动作才算冗余，grasp 之前的接近段才算冗余。越界就放弃这组配对。</li>
-      <li><b>裁剪有下界</b>：每侧至少保留 30 帧，并受裁剪比例上限与过渡时长窗口约束。</li>
-      <li><b>过渡段是学出来的</b>：段内遮中（in-betweening）训练，历史窗口与目标窗口双向条件，输出 14D 动作序列。</li>
-    </ul>
-    <h3>动作验收与观测补齐</h3>
-    <p class="sec-sub">动作验收用于判断整段轨迹是否合格，观测降级用于选择每帧的补齐方式。轨迹阈值在实验前设定，测量缺失视为不通过。</p>
-    <div class="cards">
-      <div class="card"><h4>轨迹检查</h4><p>动作验收包括接缝速度、加速度、终点、时长和效率。已有记录以 G1、G2、G3、G5 标注其中几项，代码编号与观测层级各自独立。</p></div>
-      <div class="card"><h4>观测三级降级</h4><p>按帧依次尝试真实帧检索（L1）、生成（L2）和模糊兜底（L4）。这些是已有模块的编号，实际使用三种方式。</p></div>
-      <div class="card"><h4>生成范围</h4><p>生成方法只在 2–6 帧内验证过。缺口超过 6 帧时，回退到其他补齐方式。</p></div>
-      <div class="card"><h4>契约测试</h4><p>49 项测试覆盖锚点越界、预算不足、阈值一致性和测量缺失等情况。</p></div>
-    </div>
-    <pre><code>python tools/test_v21_contracts.py
-# Ran 49 tests in 0.42s
-# OK</code></pre>
   </div>
 </section>
 
 <section id="implementation">
   <div class="wrap">
-    <h2>实现</h2>
-    <h3>π0.5 多卡 LoRA 微调</h3>
-    <p class="sec-sub">
-      用 OpenPI（JAX/Flax）在 4 卡上以 FSDP 跑通 π0.5 LoRA 微调。下文描述训练配置与对照设计。
-    </p>
-    <div class="table-scroll" role="region" aria-label="实验数据表，可横向滚动" tabindex="0"><table>
-      <tr><th>配置项</th><th>取值</th></tr>
-      <tr><td>模型</td><td>π0.5，LoRA 双适配（<code>gemma_2b_lora</code> VLM 主干 + <code>gemma_300m_lora</code> 动作专家）</td></tr>
-      <tr><td>并行</td><td><code>fsdp_devices=4</code>，<code>batch_size=16</code>（4 卡 × 4 样本）</td></tr>
-      <tr><td>动作视界</td><td><code>action_horizon=20</code>，delta 关节 + 二值夹爪</td></tr>
-      <tr><td>训练框架</td><td>OpenPI / JAX + XLA，权重初始化 <code>pi05_base_jax</code></td></tr>
-      <tr><td>预处理</td><td><code>use_delta_joint_actions=True</code>，相机映射 cam_head → cam_high</td></tr>
-    </table></div>
-    <div class="cards">
-      <div class="card">
-        <h4>显存分配</h4>
-        <p>单卡 24 GB 显存无法完成训练初始化。改用四卡 FSDP 分片后，仍有一次 527 MB 的显存申请失败。设置 <code>XLA_PYTHON_CLIENT_ALLOCATOR=platform</code> 按需分配显存后，初始化通过。</p>
-      </div>
-      <div class="card">
-        <h4>多卡训练与缓存</h4>
-        <p><code>batch_size</code> 必须能被 <code>fsdp_devices</code> 整除（32÷5 直接报错，故用 4 卡）；<code>HF_DATASETS_CACHE</code> 与 <code>HF_HOME</code> 需指向大容量盘，否则根分区写满。</p>
-      </div>
-      <div class="card">
-        <h4>数据侧的三处修复</h4>
-        <p>LeRobot 0.1.0 要求 <code>meta/episodes_stats.jsonl</code>；图像列必须用 <code>datasets.to_parquet</code> 写出否则被推断成 dict；还需补齐 <code>index</code> / <code>timestamp</code> / <code>task_index</code> 三列。</p>
-      </div>
-      <div class="card">
-        <h4>对照设计</h4>
-        <p>拼接组与完整示范组使用完全相同的训练配置与步数，控制训练条件，考察数据构造方式的影响。</p>
-      </div>
-    </div>
+    <h2>对照设计</h2>
+    <p>使用 OpenPI 对 π0.5 进行多卡 LoRA 微调。拼接组和完整示范组采用相同训练配置与步数，用于考察数据构造方式的影响。</p>
+
   </div>
 </section>
 

@@ -35,6 +35,7 @@
     <h1>STM32N6 端侧动作识别与跌倒预警</h1>
     <p class="lede">为让原始图像留在设备端，我将姿态估计和动作分类部署到同一颗 MCU 上。NPU 提取关键点，CPU 根据连续 11 帧的姿态识别跌倒、起身等六类动作。</p>
     <div class="hero-meta">
+      <a class="pill" href="https://github.com/shuipy0228-arch/edge-action-recognition">公开代码 ↗</a>
       <a class="pill hi" href="#demo">观看演示 ↓</a>
       <a class="pill" href="#results">实验与结果 ↓</a>
     </div>
@@ -44,11 +45,12 @@
       <div class="metric"><div class="k">分类模型输入</div><div class="v">11 × 34</div><div class="n">每帧 17 个二维关键点</div></div>
       <div class="metric"><div class="k">分类模型权重</div><div class="v">12,184 B</div><div class="n">int8 量化，减少 74.1%</div></div>
     </div>
+    <p class="release">公开版包含骨架预处理、时序分类与 INT8 输入转换，提供 PyTorch 参考实现。完整项目的实验指标见下文。</p>
   </div>
 </header>
 
 <nav class="project-nav wrap" aria-label="项目章节">
-  <a href="#motivation">问题</a><a href="#approach">技术路线</a><a href="#implementation">实现</a><a href="#results">实验与结果</a><a href="#demo">演示</a><a href="#contribution">个人贡献</a>
+  <a href="#motivation">问题</a><a href="#approach">技术路线</a><a href="#implementation">工程实践</a><a href="#results">实验与结果</a><a href="#demo">演示</a><a href="#contribution">个人贡献</a>
 </nav>
 
 <section id="motivation">
@@ -61,53 +63,19 @@
 <section id="approach">
   <div class="wrap">
     <h2>技术路线</h2>
-    <h3>两级级联</h3>
-    <p class="sec-sub">将每帧图像压缩为 17 个关键点后，时序分类器只需要处理 11 × 34 个输入值。</p>
-    <ul class="pts">
-      <li><b>第一级 · 姿态估计</b>：YOLO11n-Pose 单阶段输出 17 个 COCO 关键点，int8 量化后部署到 NPU。</li>
-      <li><b>第二级 · 时序分类</b>：1D-CNN 对 11 帧滑窗（34 维/帧）做 6 类分类，跑在 CPU 上。</li>
-      <li><b>为什么分开</b>：姿态模型算力需求大、卷积多，适合 NPU；分类模型只有 69.7k MACC，由 CPU 完成分类。</li>
-      <li><b>滑窗保护</b>：本帧有效关键点少于 3 个就丢弃，不写进滑窗，避免遮挡帧污染时序特征。</li>
-    </ul>
-    <pre><code>// 滑窗满 11 帧后展开成 374 维，按量化参数转 int8
-const float input_scale = 0.0039199353f;
-const int   input_zero_point = -128;
-int32_t q = (int32_t)roundf(val / input_scale) + input_zero_point;
+    <p>NPU 从图像提取 17 个二维关键点，CPU 通过 1D CNN 识别连续 11 帧的动作。预处理使用肩部和髋部距离估算躯干长度，减少拍摄距离对输入特征的影响。</p>
 
-// 推理后反量化取 argmax
-const char* class_names[] = {"fall","rise","run","squat","stand","walk"};</code></pre>
-    <h3>体型归一化</h3>
-    <p class="sec-sub">同一个人在不同距离、不同受试者之间，关键点的绝对分布差异很大，分类器会把体型当成特征。</p>
-    <p>
-      做法是以<strong>左右肩-胯距离的均值</strong>作为躯干长度基准，逐帧平移、按躯干长度缩放，
-      再映射回 [0,1]，兼容现有 int8 模型的输入契约。归一化后，「1 个躯干长度」在图像里占多少像素都映射到同一区间。
-    </p>
-    <pre><code>def normalize_frame(frame, span=1.5):
-    kp = frame.reshape(17, 2)
-    length = compute_torso_length(kp)          # 肩-胯距离均值
-    if length == 0: return frame              # 关键点缺失时退化
-    center = torso_center(kp)                  # 肩胯四点均值
-    scaled = (kp - center) / (2 * span * length) + 0.5
-    return np.clip(scaled, 0, 1)</code></pre>
-    <p>
-      自检用「同一姿态、不同拍摄距离」两组样本验证：原始坐标最大差异 0.1500，归一化后降到 <strong>0.0000</strong>。
-    </p>
   </div>
 </section>
 
 <section id="implementation">
   <div class="wrap">
-    <h2>实现</h2>
-    <h3>压缩与量化</h3>
-    <p class="sec-sub">为给姿态估计和图像缓存留出空间，分类模型采用 int8 量化，并实现了两种剪枝方案。</p>
+    <h2>端侧部署</h2>
+    <p>我用代表性样本校准 INT8 模型，分类器权重较浮点版本减少 74.1%。36 ms 为单次推理耗时，16 FPS 为整机平均帧率。</p>
     <figure>
       <a class="full-image" href="assets/web/edge-perf.webp" title="查看原图"><img src="assets/web/edge-perf.webp" alt="板端资源与端到端指标" width="1870" height="663" loading="lazy" decoding="async"></a>
       <figcaption>左：1D-CNN 板端占用（STEdge AI 报告）；右：整机端到端指标</figcaption>
     </figure>
-    <div class="cards">
-      <div class="card"><h4>int8 量化</h4><p>代表性数据集校准，输入输出全 int8，权重较 float 减少 74.1%。</p></div>
-      <div class="card"><h4>剪枝</h4><p>幅度剪枝（渐进式稀疏调度）与结构化通道剪枝两套实现，剪枝后需恢复训练再量化。</p></div>
-    </div>
   </div>
 </section>
 
@@ -142,13 +110,8 @@ const char* class_names[] = {"fall","rise","run","squat","stand","walk"};</code>
 <section id="contribution">
   <div class="wrap">
     <h2>个人贡献</h2>
-    <p class="sec-sub">我负责数据标注工具、分类训练与量化，并完成模型烧录及板端验证。</p>
-    <div class="cards">
-      <div class="card"><h4>采集与标注</h4><p>PyQt 界面做视频抽帧、YOLO 关键点提取、滑窗切分与 CSV 落盘，标签按视频区间批量指定。</p></div>
-      <div class="card"><h4>训练与量化</h4><p>Keras 训练 → TFLite int8 量化 → 推理自检；量化参数与板端 C 代码保持一致。</p></div>
-      <div class="card"><h4>生成与部署</h4><p>STEdge AI 生成 C 模型，与 YOLO-Pose 应用层合并编译，烧录后板端直接运行。</p></div>
-      <div class="card"><h4>数据检查</h4><p>将同一姿态在不同拍摄距离下的关键点做归一化对照，检查输入特征是否受距离影响。</p></div>
-    </div>
+    <p>我开发了标注工具，负责分类训练、量化、烧录和板端验证。原型在 Keras 中训练并转为 TFLite。公开版用 PyTorch 演示分类网络，另提供输入量化示例。</p>
+
   </div>
 </section>
 <div class="wrap"><a class="next" href="p2-stitch.html"><span>下一个项目</span>长程任务示范拼接 →</a></div>

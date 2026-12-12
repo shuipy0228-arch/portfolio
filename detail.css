@@ -150,3 +150,5 @@ p code, li code, td code { overflow-wrap: anywhere; }
   .project-nav { gap:4px 16px }
   .next { font-size:17px }
 }
+
+.hero .release { color:var(--fg-faint); margin:16px 0 0; font-size:14px }

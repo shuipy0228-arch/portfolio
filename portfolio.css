@@ -55,3 +55,6 @@ dt { font-size:15px; margin-bottom:4px; color:var(--tone) }
   .filters span { display:none }
   .filters button { padding-inline:5px }
 }
+
+.result .repo { position:relative; z-index:2; color:var(--tone); font:14px var(--site-mono); padding:8px 0 8px 12px }
+.result .repo:hover { text-decoration:underline; text-underline-offset:4px }

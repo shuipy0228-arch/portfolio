@@ -35,6 +35,7 @@
     <h1>具身智能离线证据检索</h1>
     <p class="lede">我为论文、机器人手册和实验记录搭建了离线检索服务。系统先检索可引用的原文，再判断证据是否足够。检索质量和拒答表现分别评测。</p>
     <div class="hero-meta">
+      <a class="pill" href="https://github.com/shuipy0228-arch/embodied-rag-public">公开代码 ↗</a>
       <a class="pill hi" href="#demo">查看问答界面 ↓</a>
       <a class="pill" href="#results">实验与结果 ↓</a>
     </div>
@@ -44,11 +45,12 @@
       <div class="metric"><div class="k">检索延迟 P95</div><div class="v">19 ms</div><div class="n">仅计检索阶段</div></div>
       <div class="metric"><div class="k">无答案题正确拒答</div><div class="v">14 / 16</div><div class="n">66 题端到端评测的子集</div></div>
     </div>
+    <p class="release">公开版包含BM25、实体图谱、排名融合与可追溯问答接口。完整项目的实验指标见下文。</p>
   </div>
 </header>
 
 <nav class="project-nav wrap" aria-label="项目章节">
-  <a href="#motivation">问题</a><a href="#approach">技术路线</a><a href="#implementation">实现</a><a href="#results">实验与结果</a><a href="#demo">演示</a><a href="#contribution">个人贡献</a>
+  <a href="#motivation">问题</a><a href="#approach">技术路线</a><a href="#implementation">工程实践</a><a href="#results">实验与结果</a><a href="#demo">演示</a><a href="#contribution">个人贡献</a>
 </nav>
 
 <section id="motivation">
@@ -61,34 +63,22 @@
 <section id="approach">
   <div class="wrap">
     <h2>技术路线</h2>
-    <h3>查询与证据筛选</h3>
-    <p class="sec-sub">每次查询都运行关键词和向量检索。命中特定实体时，系统会追加图谱检索，再按排名融合候选文段。</p>
+    <p>关键词检索定位型号和术语，向量检索处理语义改写。需要实体关系时再加入图谱检索。系统按排名融合候选文段，并根据证据充分性决定是否作答。</p>
     <figure>
       <a class="full-image" href="assets/web/rag-pipeline.webp" title="查看原图"><img src="assets/web/rag-pipeline.webp" alt="检索链路架构" width="2125" height="1105" loading="lazy" decoding="async"></a>
       <figcaption>检索链路：路由 → 三路召回 → RRF 融合 → Agent 层 → 门控 → 带引用作答</figcaption>
     </figure>
-    <ul class="pts">
-      <li><b>召回分工</b>：BM25 对术语精确、稠密向量对改写友好、知识图谱提供实体间关系；单路都有盲区，所以用 RRF 按名次融合。</li>
-      <li><b>路由规则</b>：BM25 + Dense 恒为基座，只在命中英文大写词或重复中文专名时追加图谱路。规则可单测。</li>
-      <li><b>拒答放在 Agent 层</b>：由 LLM 判断证据是否足以回答，判 no 直接拒答。本项目对门控和微调做了分别评估。</li>
-    </ul>
   </div>
 </section>
 
 <section id="implementation">
   <div class="wrap">
-    <h2>实现</h2>
-    <h3>领域微调</h3>
-    <p class="sec-sub">用合成 QA 对 bge-m3 做对比学习微调（MNRL + 批内负例，2 epoch）。</p>
+    <h2>领域微调</h2>
+    <p>用合成问答对微调向量编码器。相比两路融合，微调后的 Recall@5 从 0.502 提高至 0.668。</p>
     <figure>
       <a class="full-image" href="assets/web/rag-finetune.webp" title="查看原图"><img src="assets/web/rag-finetune.webp" alt="微调前后对比" width="1870" height="731" loading="lazy" decoding="async"></a>
       <figcaption>Recall@5 +0.166、Recall@10 +0.217、nDCG@10 +0.119；同时 P95 从 125 ms 降到 19 ms</figcaption>
     </figure>
-    <pre><code># 微调核心：批内其他 query 的正例即作为负例
-model = SentenceTransformer("BAAI/bge-m3", device="cuda")
-loss  = losses.MultipleNegativesRankingLoss(model)
-model.fit(train_objectives=[(loader, loss)], epochs=2,
-          warmup_steps=warmup, optimizer_params={"lr": 2e-5})</code></pre>
   </div>
 </section>
 
@@ -152,13 +142,8 @@ model.fit(train_objectives=[(loader, loss)], epochs=2,
 <section id="contribution">
   <div class="wrap">
     <h2>个人贡献</h2>
-    <p>独立实现检索融合、Agent 门控、评测和 FastAPI 服务。检索评测使用 1,117 道核验题，拒答结果来自另一个 66 题端到端实验。</p>
-    <div class="cards">
-      <div class="card"><h4>检索层</h4><p><code>retrievers_v1.py</code> 实现 BM25 与 bge-m3 + FAISS；<code>graph_v2.py</code> 负责实体归一化与一跳邻居扩展。</p></div>
-      <div class="card"><h4>Agent 层</h4><p><code>agent.py</code> 含规则路由、多跳拆分、低分自检改写与证据充分性门控，纯标准库实现。</p></div>
-      <div class="card"><h4>评测</h4><p><code>metrics.py</code> 覆盖 Recall / Precision / MRR / nDCG / 引用支持率；65 个用例，实测 62 passed。</p></div>
-      <div class="card"><h4>服务</h4><p><code>api.py</code> 暴露 <code>/health</code> <code>/retrieve</code> <code>/answer</code>，无语料时返回明确提示而非崩溃。</p></div>
-    </div>
+    <p>独立实现检索融合、证据判定、评测和 FastAPI 服务。公开版使用合成文档，支持查看每条命中的排名和引用来源。</p>
+
   </div>
 </section>
 <div class="wrap"><a class="next" href="p3-cube.html"><span>下一个项目</span>双臂二指解魔方机器人 →</a></div>
